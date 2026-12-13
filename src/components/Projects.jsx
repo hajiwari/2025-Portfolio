@@ -38,11 +38,11 @@ const funnels = [
     stats: [['Quote', 'Lead form'], ['Local', 'Service area'], ['GHL', 'Built in']],
   },
   {
-    niche: 'Roofing', place: 'South Florida', src: F + 'ecosmart-ty.webp', images: [F + 'ecosmart.webp', F + 'ecosmart-ty.webp'],
+    niche: 'Roofing', place: 'South Florida', src: F + 'ecosmart.webp', images: [F + 'ecosmart.webp', F + 'ecosmart-ty.webp'],
     href: 'https://start.ecosmartconstruct.com/opt-in/',
-    tagline: 'Opt-in and booking flow',
-    text: 'Roof-inspection opt-in followed by a thank-you page that pushes the lead to book, with the booking and lead status synced back to the pipeline.',
-    stats: [['2', 'Pages'], ['Opt-in', 'Then booking'], ['GHL', 'Built in']],
+    tagline: 'Quiz opt-in and thank-you flow',
+    text: 'Four-question roof estimate quiz, then a thank-you page that sets up the call, with the lead and its answers synced back to the pipeline.',
+    stats: [['2', 'Pages'], ['Quiz', '4 questions'], ['GHL', 'Built in']],
   },
   {
     niche: 'HVAC', place: 'Treasure Coast, FL', src: F + 'airdocs.webp', images: [F + 'airdocs.webp', F + 'airdocs-ty.webp'],
