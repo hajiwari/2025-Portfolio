@@ -1,12 +1,19 @@
 import React from 'react'
 import Header from './components/Header'
 import Hero from './components/Hero'
+import HomeIntro from './components/HomeIntro'
+import MobileHome from './components/MobileHome'
 import Footer from './components/Footer'
-import Tools from './components/Tools'
+import Services from './components/Services'
 import Experience from './components/Experience'
 import Projects from './components/Projects'
 import Contact from './components/Contact'
 import ScrollingPath from './components/ScrollingPath'
+import IntroRun from './components/IntroRun'
+import SideNav from './components/SideNav'
+import LoopCanvas from './components/LoopCanvas'
+
+const SECTIONS = ['home', 'services', 'experience', 'projects', 'web', 'systems', 'funnels', 'design', 'contact']
 
 export default function App(){
   // Enhanced smooth scroll management with proper top positioning
@@ -25,7 +32,8 @@ export default function App(){
 
     const scrollToSection = (el, smooth = true) => {
       if (!el) return
-      const headerHeight = 120 // Account for fixed header
+      // Top bar below lg; on lg the nav is a left rail, so only a small gap.
+      const headerHeight = window.innerWidth >= 1024 ? 32 : 120
       const rect = el.getBoundingClientRect()
       const targetY = window.scrollY + rect.top - headerHeight
       window.scrollTo({ 
@@ -43,7 +51,7 @@ export default function App(){
       if (href === '#' || href.length < 2) return
       
       const sectionId = href.slice(1)
-      if (!['home', 'tools', 'experience', 'projects', 'contact'].includes(sectionId)) return
+      if (!SECTIONS.includes(sectionId)) return
       
       const el = document.getElementById(sectionId)
       if (!el) return
@@ -70,7 +78,7 @@ export default function App(){
         return
       }
       
-      if (!['home', 'tools', 'experience', 'projects', 'contact'].includes(hash)) return
+      if (!SECTIONS.includes(hash)) return
       
       const el = document.getElementById(hash)
       if (el) {
@@ -116,17 +124,31 @@ export default function App(){
 
   return (
     <div className="relative min-h-screen flex flex-col bg-text-cream text-text-brown dark:bg-darker-bg dark:text-text-cream font-body">
-  {/* Global scrolling path overlay */}
-  <ScrollingPath />
+      {/* Center progress line: under the hero down to Contact */}
+      <IntroRun />
+      {/* Hairline loops behind the whole page, rail included; hidden over Projects */}
+      <LoopCanvas hideOver="#projects" className="fixed inset-0 z-[1]" />
+      <SideNav />
       <Header />
-  <main className="flex-1">
-  <Hero />
-  <Tools />
-  <Experience />
-  <Projects />
-  <Contact />
-      </main>
-      <Footer />
+      {/* lg: content sits right of the 18rem rail. Margin (not padding) so the
+          centre line, positioned at left-1/2 of this box, stays centred. */}
+      <div className="relative flex flex-1 flex-col lg:ml-72">
+        <ScrollingPath />
+        <main className="flex-1">
+          {/* Home fills exactly one screen: headliner + stack, then the hero
+              (which carries the stats and quick-access row). */}
+          <div id="home" className="flex flex-col lg:min-h-screen">
+            <HomeIntro />
+            <Hero />
+            <MobileHome />
+          </div>
+          <Services />
+          <Experience />
+          <Projects />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
     </div>
   )
 }

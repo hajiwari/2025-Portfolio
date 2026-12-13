@@ -2,6 +2,8 @@ import React from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { HiSun, HiMoon } from 'react-icons/hi'
+import { LuMenu, LuX } from 'react-icons/lu'
+import { groups } from './SideNav'
 
 export default function Header(){
   const [scrolled, setScrolled] = useState(false)
@@ -116,34 +118,27 @@ export default function Header(){
         initial={{ y: -120, opacity: 0 }}
         animate={{ y: ready ? 0 : -120, opacity: ready ? 1 : 0 }}
         transition={{ duration: 0.5, ease: 'easeOut' }}
-        className={`fixed w-full z-40 backdrop-blur-md transition-all duration-300 ${
+        className={`fixed w-full z-40 lg:hidden backdrop-blur-md transition-all duration-300 ${
           scrolled ? 'bg-white/70 dark:bg-black/60' : 'bg-white dark:bg-black'
         }`}
       > 
-        <div className="max-w-6xl mx-auto flex items-center justify-between px-6 py-8">
-          <motion.a href="#home" initial={{ y: -10, opacity:0 }} animate={{ y:0, opacity:1 }} transition={{duration:0.4}} className="text-lg tracking-[0.5em] font-heading font-extrabold text-gray-900 dark:text-white no-underline">H A J I</motion.a>
-          <nav className="hidden sm:flex items-center gap-8 text-base">
-            <a href="#home" className="hover:text-accent text-gray-900 dark:text-white transition-colors no-underline">HOME</a>
-            <a href="#tools" className="hover:text-accent text-gray-900 dark:text-white transition-colors no-underline">TOOLS</a>
-            <a href="#projects" className="hover:text-accent text-gray-900 dark:text-white transition-colors no-underline">PROJECTS</a>
-            <a href="#contact" className="text-gray-900 px-5 py-3 rounded font-medium transition-opacity no-underline hover:opacity-90" style={{backgroundColor: '#ba8e64'}}>CONTACT ME</a>
-          </nav>
-
-          {/* Mobile hamburger */}
+        <div className="flex items-center justify-between px-4 py-2.5">
+          <a href="#home" className="flex items-center gap-2.5 no-underline">
+            <span className="flex h-10 w-10 items-end justify-center overflow-hidden rounded-full bg-brown-400/20 ring-1 ring-text-brown/10 dark:ring-text-cream/15">
+              <img src="/avatar.webp" alt="" className="h-11 w-auto max-w-none translate-y-1" />
+            </span>
+            <span className="leading-tight">
+              <span className="block text-[13px] font-heading font-bold uppercase tracking-[0.12em] text-text-brown dark:text-text-cream">Jaime Dela Cruz III</span>
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-brown-400">Automation specialist</span>
+            </span>
+          </a>
           <button
             onClick={() => setMenuOpen(v => !v)}
-            className="sm:hidden inline-flex items-center justify-center w-10 h-10 rounded-md text-gray-900 dark:text-white"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-text-brown dark:text-text-cream"
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
           >
-            <span className="sr-only">Menu</span>
-            <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              {menuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
+            {menuOpen ? <LuX className="h-6 w-6" /> : <LuMenu className="h-6 w-6" />}
           </button>
         </div>
         <AnimatePresence>
@@ -153,13 +148,23 @@ export default function Header(){
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.25 }}
-              className="sm:hidden overflow-hidden"
+              className="overflow-hidden"
             >
-              <div className="px-6 pb-6 pt-0 flex flex-col gap-4 text-base text-gray-900 dark:text-white">
-                <a href="#home" className="hover:text-accent no-underline">HOME</a>
-                <a href="#tools" className="hover:text-accent no-underline">TOOLS</a>
-                <a href="#projects" className="hover:text-accent no-underline">PROJECTS</a>
-                <a href="#contact" className="text-gray-900 px-4 py-2 rounded font-medium no-underline inline-block hover:opacity-90" style={{backgroundColor: '#ba8e64'}}>CONTACT ME</a>
+              <div className="px-4 pb-4" onClick={e => { if (e.target.closest('a')) setMenuOpen(false) }}>
+                {groups.map((g, i) => (
+                  <div key={i} className="border-t border-text-brown/10 py-1.5 dark:border-text-cream/10">
+                    {g.map(({ id, label, icon: Icon, sub }) => (
+                      <a
+                        key={id}
+                        href={`#${id}`}
+                        className={`flex items-center gap-3 rounded-lg no-underline text-text-brown hover:bg-brown-400/10 dark:text-text-cream ${sub ? 'py-1.5 pl-9 pr-3 text-sm text-text-gray dark:text-text-cream/70' : 'px-3 py-2.5 text-[15px] font-medium'}`}
+                      >
+                        <Icon className={sub ? 'h-4 w-4' : 'h-5 w-5'} />
+                        {label}
+                      </a>
+                    ))}
+                  </div>
+                ))}
               </div>
             </motion.nav>
           )}
@@ -170,7 +175,7 @@ export default function Header(){
       <motion.button 
         onClick={toggle} 
         aria-label="Toggle dark mode" 
-        className="fixed bottom-6 right-6 z-40 p-4 bg-black text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110"
+        className="fixed bottom-6 right-6 z-40 lg:hidden p-4 bg-black text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110"
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: ready ? 1 : 0, opacity: ready ? 1 : 0 }}
         transition={{ delay: 0.05, duration: 0.3 }}

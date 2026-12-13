@@ -232,32 +232,16 @@ nav a {
   text-decoration: none !important;
 }
 
-/* --------------------------------------------------
-   Project cards: dim all non-hovered cards across the Projects section
-   Works with Glide.js clones because it's CSS-only.
-   - Hovering any .project-card dims all others within .projects-root
-   - Hovered card stays at full opacity
-   - On hover out, all reset to full opacity
---------------------------------------------------- */
-.projects-root:has(.project-card:hover) .project-card {
-  opacity: 0.35;
-  transition: opacity 220ms ease-in-out;
-}
-
-.projects-root .project-card:hover {
-  opacity: 1 !important;
-}
-
-/* Smooth transition for opacity/transform; transparent bg to avoid whitish at corners */
-.project-card {
-  transition: opacity 240ms ease-in-out, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
-  background: transparent;
-}
+/* Opaque card surface. The center scroll line runs behind content, so cards
+   need a solid fill to hide it cleanly. */
+.surface { background-color: #fbf6ee; }
+.dark .surface { background-color: #1a1411; }
 
 /* Animated criss-cross squares background (Projects section only) */
+/* No isolation here: the center scroll line (z-5) must sit above this grid
+   background (z-0) but below the section's content (z-10). */
 .projects-criss-cross {
   position: relative;
-  isolation: isolate; /* keep pseudo-element behind content */
 }
 
 .projects-criss-cross::before {
@@ -324,3 +308,23 @@ nav a {
     transform: translate3d(var(--sq), var(--sq), 0);
   }
 }
+/* Auto-scrolling tool marquee (Highlights). Pure CSS transform, so it stays on
+   the compositor; pauses on hover and respects reduced-motion settings. */
+.marquee {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  animation: marquee var(--marquee-duration, 70s) linear infinite;
+  will-change: transform;
+}
+.marquee-reverse { animation-direction: reverse; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
