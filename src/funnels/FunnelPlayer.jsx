@@ -1,7 +1,7 @@
 import React from 'react'
 import { createPortal } from 'react-dom'
 import { motion } from 'framer-motion'
-import { LuMonitor, LuSmartphone, LuRotateCcw, LuLock, LuX, LuExternalLink, LuLoaderCircle } from 'react-icons/lu'
+import { LuMonitor, LuSmartphone, LuRotateCcw, LuLock, LuX, LuExternalLink, LuLoaderCircle, LuChevronRight } from 'react-icons/lu'
 import FunnelFrame from './FunnelFrame'
 import { FUNNELS, fakeDomain } from './index'
 
@@ -42,7 +42,10 @@ export default function FunnelPlayer({ funnel: start, onClose }){
 
   const go = id => { if (mod?.[id]) setPage(id) }
   const key = `${funnel.id}-${page}-${run}-${mobile}`
-  const height = 'calc(100vh - 12.5rem)'
+  const height = window.innerWidth >= 1024 ? 'calc(100vh - 9.5rem)' : 'calc(100vh - 12.5rem)'
+  const label = f => `${f.niche}${FUNNELS.filter(x => x.niche === f.niche).length > 1 ? ` ${FUNNELS.filter(x => x.niche === f.niche).indexOf(f) + 1}` : ''}`
+  const step = on => `flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${on ? 'bg-brown-400 text-darker-bg shadow' : 'bg-text-brown/5 text-text-brown hover:bg-brown-400/20 dark:bg-text-cream/10 dark:text-text-cream/85'}`
+  const num = on => `flex h-5 w-5 items-center justify-center rounded-full text-[11px] ${on ? 'bg-darker-bg/20' : 'bg-text-brown/10 dark:bg-text-cream/15'}`
   const tab = on => `shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${on ? 'bg-brown-400 text-darker-bg' : 'text-text-brown hover:bg-brown-400/10 dark:text-text-cream/80'}`
 
   return createPortal(
@@ -51,7 +54,38 @@ export default function FunnelPlayer({ funnel: start, onClose }){
       <motion.div role="dialog" aria-modal="true" aria-label={`${funnel.niche} funnel rebuild`}
         initial={{ opacity: 0, y: 20, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.3 }}
         onClick={e => e.stopPropagation()}
-        className="w-full max-w-7xl overflow-hidden rounded-2xl surface shadow-2xl ring-1 ring-text-brown/15 dark:ring-text-cream/15">
+        className="flex w-full max-w-[96rem] overflow-hidden rounded-2xl surface shadow-2xl ring-1 ring-text-brown/15 dark:ring-text-cream/15">
+
+        <aside className="hidden w-60 shrink-0 flex-col border-r border-text-brown/10 dark:border-text-cream/10 lg:flex">
+          <p className="px-4 pb-2 pt-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-text-gray dark:text-text-cream/50">Funnels · {FUNNELS.length}</p>
+          <nav className="min-h-0 flex-1 overflow-y-auto px-2 pb-3 [scrollbar-width:thin]" aria-label="Funnels">
+            {FUNNELS.map(f => {
+              const on = f.id === funnel.id
+              return (
+                <div key={f.id} className={`mb-1 rounded-xl ${on ? 'bg-brown-400/10 ring-1 ring-brown-400/40' : ''}`}>
+                  <button type="button" onClick={() => !on && pick(f)} aria-current={on || undefined} className={`flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left ${on ? '' : 'hover:bg-text-brown/5 dark:hover:bg-text-cream/5'}`}>
+                    <span className="min-w-0 flex-1">
+                      <span className={`block truncate text-[13px] font-semibold ${on ? 'text-text-brown dark:text-text-cream' : 'text-text-brown/80 dark:text-text-cream/75'}`}>{label(f)}</span>
+                      <span className="block truncate text-[11px] text-text-gray dark:text-text-cream/50">{f.kind}</span>
+                    </span>
+                    {!on && <LuChevronRight className="h-3.5 w-3.5 shrink-0 text-text-gray/60" />}
+                  </button>
+                  {on && (
+                    <div className="space-y-1 px-2 pb-2">
+                      {f.pages.map((p, i) => (
+                        <button key={p.id} type="button" onClick={() => setPage(p.id)} aria-pressed={p.id === page} className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs font-semibold ${p.id === page ? 'bg-brown-400 text-darker-bg' : 'text-text-brown hover:bg-brown-400/15 dark:text-text-cream/80'}`}>
+                          <span className={num(p.id === page)}>{i + 1}</span>{p.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+          </nav>
+        </aside>
+
+        <div className="min-w-0 flex-1">
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-text-brown/10 px-4 py-2.5 dark:border-text-cream/10">
           <div className="mr-auto min-w-0">
@@ -59,8 +93,13 @@ export default function FunnelPlayer({ funnel: start, onClose }){
             <p className="text-[11px] text-text-gray dark:text-text-cream/55">Rebuilt from scratch, no client branding · sample photos · click through it</p>
           </div>
           {funnel.pages.length > 1 && (
-            <div className="flex gap-1" role="tablist" aria-label="Funnel step">
-              {funnel.pages.map((p, i) => <button key={p.id} type="button" role="tab" aria-selected={p.id === page} onClick={() => setPage(p.id)} className={tab(p.id === page)}>{i + 1}. {p.label}</button>)}
+            <div className="flex items-center gap-1.5" role="tablist" aria-label="Funnel step">
+              {funnel.pages.map((p, i) => (
+                <React.Fragment key={p.id}>
+                  {i > 0 && <LuChevronRight className="h-4 w-4 text-text-gray/60" />}
+                  <button type="button" role="tab" aria-selected={p.id === page} onClick={() => setPage(p.id)} className={step(p.id === page)}><span className={num(p.id === page)}>{i + 1}</span>{p.label}</button>
+                </React.Fragment>
+              ))}
             </div>
           )}
         </div>
@@ -92,8 +131,9 @@ export default function FunnelPlayer({ funnel: start, onClose }){
           )}
         </div>
 
-        <div className="flex gap-1.5 overflow-x-auto border-t border-text-brown/10 px-3 py-2 [scrollbar-width:none] dark:border-text-cream/10 [&::-webkit-scrollbar]:hidden">
-          {FUNNELS.map(f => <button key={f.id} type="button" onClick={() => pick(f)} className={tab(f.id === funnel.id)}>{f.niche}{FUNNELS.filter(x => x.niche === f.niche).length > 1 ? ` ${FUNNELS.filter(x => x.niche === f.niche).indexOf(f) + 1}` : ''}</button>)}
+        <div className="flex gap-1.5 overflow-x-auto border-t border-text-brown/10 px-3 py-2 [scrollbar-width:none] dark:border-text-cream/10 lg:hidden [&::-webkit-scrollbar]:hidden">
+          {FUNNELS.map(f => <button key={f.id} type="button" onClick={() => pick(f)} className={tab(f.id === funnel.id)}>{label(f)}</button>)}
+        </div>
         </div>
       </motion.div>
     </motion.div>,

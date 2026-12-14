@@ -4,9 +4,9 @@ import {
   LuSlidersHorizontal, LuChevronsRight, LuChevronsLeft, LuChevronLeft, LuSparkles, LuRefreshCw, LuFileText,
   LuHistory, LuSend, LuCopy, LuPencil, LuWebhook, LuSheet, LuMessageSquare, LuMail, LuDatabase, LuCheck,
   LuTriangleAlert, LuClock, LuZoomIn, LuZoomOut, LuMaximize, LuEye, LuVideo, LuFilm, LuScissors, LuPackageCheck,
-  LuUserPlus, LuCreditCard, LuClipboardList, LuActivity, LuX, LuPhone, LuCircleCheck, LuCircle, LuGripVertical,
-  LuZap, LuFolder, LuCircleX, LuBell, LuWallet, LuCalendar, LuGraduationCap, LuBookOpen, LuVault, LuLayoutGrid,
-  LuGlobe, LuPlug, LuNetwork, LuPanelLeftClose, LuMoon, LuLogOut, LuTrash2, LuChevronDown, LuChevronRight, LuMapPin, LuArrowUpDown,
+  LuUserPlus, LuCreditCard, LuClipboardList, LuActivity, LuPhone, LuCircleCheck, LuCircle, LuGripVertical,
+  LuZap, LuFolder, LuCircleX,
+  LuMoon, LuLogOut, LuTrash2, LuChevronDown, LuChevronRight, LuMapPin,
 } from 'react-icons/lu'
 
 // In-house ops dashboard, rebuilt with made-up clients. Four areas: an
@@ -554,14 +554,12 @@ function Projects({ toast }){
 // Shell
 // ---------------------------------------------------------------------------
 
-// Sidebar mirrors the real tool's grouping. Only the four built areas open;
-// the rest are there for the layout and say so when clicked.
+// Sidebar keeps the real tool's grouping, trimmed to the areas rebuilt here.
 const NAV = [
   [null, [['overview', 'Overview', LuLayoutDashboard]]],
-  ['Clients', [['clients', 'Clients', LuUsers], ['-payments', 'Payments', LuCreditCard], ['-finance', 'Finance', LuWallet], ['-meetings', 'Meetings', LuCalendar], ['-academy', 'Academy', LuGraduationCap, 'Testing']]],
-  ['Production', [['projects', 'Projects', LuFolderKanban], ['-sops', 'SOPs', LuBookOpen]]],
-  ['Ads', [['-vault', 'Ads Vault', LuVault], ['-boards', 'Ad Boards', LuLayoutGrid], ['-creators', 'Creators', LuVideo]]],
-  ['Dev', [['-status', 'Site Status', LuGlobe], ['workflows', 'Workflows', LuWorkflow], ['-integrations', 'Integrations', LuPlug], ['-map', 'System map', LuNetwork]]],
+  ['Clients', [['clients', 'Clients', LuUsers]]],
+  ['Production', [['projects', 'Projects', LuFolderKanban]]],
+  ['Automation', [['workflows', 'Workflows', LuWorkflow]]],
 ]
 
 export default function OpsApp({ start = 'clients' }){
@@ -582,7 +580,6 @@ export default function OpsApp({ start = 'clients' }){
           <span className="flex-1 leading-tight"><span className="flex items-center gap-1.5 text-sm font-bold text-white">Ops <span className="rounded bg-fuchsia-500/15 px-1 text-[9px] font-bold tracking-wide text-fuchsia-400">BETA</span></span><span className="text-[10px] text-slate-500">Client Tracker</span></span>
           <span className="flex h-6 w-6 items-center justify-center rounded-md border border-white/10 text-slate-400"><LuMoon className="h-3 w-3" /></span>
         </div>
-        <button type="button" onClick={() => toast('Search is not part of the demo')} className="mb-3 flex items-center gap-2 rounded-lg border border-white/[0.07] bg-white/[0.02] px-2.5 py-1.5 text-xs text-slate-500"><LuSearch className="h-3.5 w-3.5" />Search<kbd className="ml-auto rounded border border-white/10 px-1 text-[9px]">Ctrl K</kbd></button>
         <nav className="min-h-0 flex-1 overflow-y-auto [scrollbar-width:none]">
           {NAV.map(([group, items]) => (
             <div key={group || 'top'} className="mb-3">
@@ -590,7 +587,7 @@ export default function OpsApp({ start = 'clients' }){
               {items.map(([id, l, Icon, badge]) => {
                 const on = view === id || (id === 'clients' && view === 'client')
                 return (
-                  <button key={id} type="button" onClick={() => (id[0] === '-' ? toast(`${l} is not part of the demo`) : setView(id))} className={cx('mb-0.5 flex w-full items-center gap-2.5 rounded-lg px-2.5 py-[7px] text-xs font-medium', on ? 'bg-white/[0.07] text-white' : 'text-slate-400 hover:bg-white/[0.03] hover:text-slate-200')}>
+                  <button key={id} type="button" onClick={() => setView(id)} className={cx('mb-0.5 flex w-full items-center gap-2.5 rounded-lg px-2.5 py-[7px] text-xs font-medium', on ? 'bg-white/[0.07] text-white' : 'text-slate-400 hover:bg-white/[0.03] hover:text-slate-200')}>
                     <Icon className={cx('h-4 w-4', on && 'text-fuchsia-400')} />{l}
                     {badge && <span className="ml-auto rounded border border-amber-500/30 px-1 text-[9px] font-semibold uppercase text-amber-400">{badge}</span>}
                   </button>
@@ -600,9 +597,7 @@ export default function OpsApp({ start = 'clients' }){
           ))}
         </nav>
         <div className="space-y-0.5 border-t border-white/[0.06] pt-2 text-xs text-slate-400">
-          <button type="button" className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 hover:bg-white/[0.03]"><LuPanelLeftClose className="h-4 w-4" />Collapse</button>
-          <button type="button" onClick={() => setView('overview')} className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 hover:bg-white/[0.03]"><LuActivity className="h-4 w-4" />Activity</button>
-          <div className="mt-2 flex items-center gap-2.5 rounded-lg px-2 py-1.5"><span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-fuchsia-500 to-violet-600 text-[10px] font-bold text-white">OP</span><span className="flex-1 leading-tight"><span className="block text-xs font-semibold text-slate-200">Ops Admin</span><span className="text-[10px] text-slate-500">Demo data only</span></span><LuLogOut className="h-3.5 w-3.5 text-slate-500" /></div>
+          <div className="flex items-center gap-2.5 rounded-lg px-2 py-1.5"><span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-fuchsia-500 to-violet-600 text-[10px] font-bold text-white">OP</span><span className="flex-1 leading-tight"><span className="block text-xs font-semibold text-slate-200">Ops Admin</span><span className="text-[10px] text-slate-500">Demo data only</span></span><LuLogOut className="h-3.5 w-3.5 text-slate-500" /></div>
         </div>
       </aside>
       <main className="min-w-0 flex-1">

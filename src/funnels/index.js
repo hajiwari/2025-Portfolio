@@ -26,7 +26,7 @@ export const FUNNELS = [
     tagline: 'Long-form video page into a two-step booking',
     text: 'Dark, premium sales page: video, pain points, treatment options, process, objections, FAQ and a step-one form that hands off to a week-view scheduler.',
     stats: [['VSL', 'Sales page'], ['2', 'Steps'], ['Week', 'Scheduler']],
-    pages: [{ id: 'main', label: 'Step 1', path: 'opt-in' }, { id: 'book', label: 'Step 2', path: 'book-call' }],
+    pages: [{ id: 'main', label: 'Opt-in', path: 'opt-in' }, { id: 'book', label: 'Book a call', path: 'book-call' }],
     load: () => import('./pages/dental.jsx'),
   },
   {
@@ -38,11 +38,11 @@ export const FUNNELS = [
     load: () => import('./pages/solar.jsx'),
   },
   {
-    id: 'windows', niche: 'Window replacement', kind: 'Picture quiz + booking', thumb: T + 'windows.webp',
-    tagline: 'One-screen picture quiz, then the estimate booking',
-    text: 'Tap-a-picture quiz card over a photo hero, contact step, then step two: booking the in-home estimate on a calendar.',
-    stats: [['Picture', 'Quiz'], ['2', 'Pages'], ['Cal', 'Booking']],
-    pages: [{ id: 'main', label: 'Quiz', path: 'guaranteed' }, { id: 'book', label: 'Book a call', path: 'book-call' }],
+    id: 'windows', niche: 'Window replacement', kind: 'Estimate quiz + booking', thumb: T + 'windows.webp',
+    tagline: 'Four-step estimate quiz, then a last-step booking page',
+    text: 'Quiz card over a house photo: windows or doors, how many, address, then contact. It hands off to a three-panel calendar with today and tomorrow open.',
+    stats: [['4', 'Steps'], ['2', 'Pages'], ['Cal', 'Booking']],
+    pages: [{ id: 'main', label: 'Opt-in quiz', path: 'estimate' }, { id: 'book', label: 'Book a call', path: 'book-call' }],
     load: () => import('./pages/windows.jsx'),
   },
   {
