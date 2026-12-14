@@ -1,8 +1,9 @@
 import React from 'react'
+import { toggleTheme } from '../lib/theme'
 import { motion } from 'framer-motion'
 import {
   LuHouse, LuLayers, LuBriefcase, LuFolderOpen, LuWorkflow, LuLayoutDashboard,
-  LuPanelsTopLeft, LuPalette, LuMail, LuLinkedin, LuGithub, LuSun, LuMoon,
+  LuPanelsTopLeft, LuPalette, LuMail, LuLinkedin, LuGithub, LuSun, LuMoon, LuQuote,
 } from 'react-icons/lu'
 
 // Fixed left rail on large screens. Every link is a normal #hash anchor, so
@@ -21,7 +22,10 @@ export const groups = [
     { id: 'funnels', label: 'Client funnels', icon: LuPanelsTopLeft, sub: true },
     { id: 'design', label: 'Ad design', icon: LuPalette, sub: true },
   ],
-  [{ id: 'contact', label: 'Contact', icon: LuMail }],
+  [
+    { id: 'testimonials', label: 'Testimonials', icon: LuQuote },
+    { id: 'contact', label: 'Contact', icon: LuMail },
+  ],
 ]
 const order = groups.flat().map(i => i.id)
 
@@ -68,12 +72,7 @@ function useTheme(){
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
     return () => mo.disconnect()
   }, [])
-  const toggle = () => {
-    const next = !document.documentElement.classList.contains('dark')
-    document.documentElement.classList.toggle('dark', next)
-    localStorage.setItem('theme', next ? 'dark' : 'light')
-  }
-  return [dark, toggle]
+  return [dark, toggleTheme]
 }
 
 const circle = 'flex h-11 w-11 items-center justify-center rounded-full border border-text-brown/15 bg-white/70 text-text-brown shadow-sm transition-colors hover:border-brown-400 hover:text-brown-400 dark:border-text-cream/15 dark:bg-white/5 dark:text-text-cream'
@@ -107,7 +106,7 @@ function NavLink({ id, label, icon: Icon, sub, active }){
 
 export default function SideNav(){
   const active = useActiveSection()
-  const [dark, toggleTheme] = useTheme()
+  const [dark, onTheme] = useTheme()
 
   return (
     <motion.aside
@@ -138,7 +137,7 @@ export default function SideNav(){
             <Icon className="h-[18px] w-[18px]" />
           </a>
         ))}
-        <button type="button" onClick={toggleTheme} aria-label="Toggle dark mode" title="Toggle dark mode" className={circle}>
+        <button type="button" onClick={onTheme} aria-label="Toggle dark mode" title="Toggle dark mode" className={circle}>
           {dark ? <LuSun className="h-[18px] w-[18px]" /> : <LuMoon className="h-[18px] w-[18px]" />}
         </button>
       </div>

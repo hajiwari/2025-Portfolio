@@ -1,4 +1,5 @@
 import React from 'react'
+import { setTheme } from '../lib/theme'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { HiSun, HiMoon } from 'react-icons/hi'
@@ -64,11 +65,10 @@ export default function Header(){
     }
   }, [])
 
-  const toggle = () => {
-    const next = !dark
+  const toggle = e => {
+    const next = !document.documentElement.classList.contains('dark')
     setDark(next)
-    document.documentElement.classList.toggle('dark', next)
-    localStorage.setItem('theme', next ? 'dark' : 'light')
+    setTheme(next, e)
   }
 
   // Close mobile menu when navigating

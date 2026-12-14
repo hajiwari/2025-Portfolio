@@ -343,3 +343,11 @@ nav a {
 @media (prefers-reduced-motion: reduce) {
   .strip-card img { animation: none; }
 }
+
+/* Theme switch circle reveal (see src/lib/theme.js). */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html[data-theme-anim='in']::view-transition-new(root) { z-index: 2; }
+html[data-theme-anim='in']::view-transition-old(root) { z-index: 1; }
+html[data-theme-anim='out']::view-transition-old(root) { z-index: 2; }
+html[data-theme-anim='out']::view-transition-new(root) { z-index: 1; }

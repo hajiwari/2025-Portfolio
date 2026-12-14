@@ -6,6 +6,7 @@ import MobileHome from './components/MobileHome'
 import Footer from './components/Footer'
 import Services from './components/Services'
 import Experience from './components/Experience'
+import Testimonials from './components/Testimonials'
 import Projects from './components/Projects'
 import Contact from './components/Contact'
 import ScrollingPath from './components/ScrollingPath'
@@ -13,7 +14,7 @@ import IntroRun from './components/IntroRun'
 import SideNav from './components/SideNav'
 import LoopCanvas from './components/LoopCanvas'
 
-const SECTIONS = ['home', 'services', 'experience', 'projects', 'web', 'systems', 'funnels', 'design', 'contact']
+const SECTIONS = ['home', 'services', 'experience', 'projects', 'web', 'systems', 'funnels', 'design', 'testimonials', 'contact']
 
 export default function App(){
   // Enhanced smooth scroll management with proper top positioning
@@ -145,6 +146,7 @@ export default function App(){
           <Services />
           <Experience />
           <Projects />
+          <Testimonials />
           <Contact />
         </main>
         <Footer />
