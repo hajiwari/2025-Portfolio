@@ -7,7 +7,9 @@ const root = createRoot(document.getElementById('root'))
 
 // ?f=<id> opens one funnel rebuild as a full page, ?app=ops the dashboard
 // rebuild; anything else is the site.
-if (params.get('app') === 'ops') {
+if (import.meta.env.DEV && params.get('shots') === 'testimonials') {
+  import('./dev/TestimonialShots').then(({ default: Shots }) => root.render(<Shots />))
+} else if (params.get('app') === 'ops') {
   import('./ops/OpsApp').then(({ default: OpsApp }) => {
     document.documentElement.classList.remove('dark')
     document.title = 'Ops dashboard · rebuild'

@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { SiGithub, SiLinkedin, SiUpwork } from 'react-icons/si'
+import { SiGithub, SiLinkedin, SiUpwork, SiViber } from 'react-icons/si'
 
 // Messages go through FormSubmit (formsubmit.co): free, no account, no key,
 // no monthly cap. The first message ever sent triggers a one-time
@@ -78,11 +78,9 @@ export default function Contact(){
                 <a className="text-text-brown dark:text-text-cream hover:text-accent transition-colors" href={`mailto:${INBOX}`}>{INBOX}</a>
               </li>
               <li className="flex items-center gap-3">
-                {/* Phone icon */}
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-5 w-5 text-accent">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0-1.243 1.007-2.25 2.25-2.25h2.318c.9 0 1.688.57 1.957 1.427l.804 2.562a2.25 2.25 0 0 1-.567 2.31l-1.05 1.05a14.25 14.25 0 0 0 6.364 6.364l1.05-1.05a2.25 2.25 0 0 1 2.31-.567l2.562.804a2.062 2.062 0 0 1 1.427 1.957V19.5a2.25 2.25 0 0 1-2.25 2.25h-1.5C8.593 21.75 2.25 15.407 2.25 7.5v-0.75z" />
-                </svg>
-                <a className="text-text-brown dark:text-text-cream hover:text-accent transition-colors" href="tel:+639935596199">+63 993-559-6199</a>
+                {/* Viber: opens a chat in the Viber app */}
+                <SiViber className="h-5 w-5 text-[#7360f2]" aria-hidden="true" />
+                <a className="text-text-brown dark:text-text-cream hover:text-accent transition-colors" href="viber://chat?number=%2B639935596199" title="Chat on Viber">Viber: +63 993-559-6199</a>
               </li>
               {/* Social icons row */}
               <li className="pt-2">
