@@ -1,11 +1,52 @@
 import React, { useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { SiGithub, SiLinkedin, SiUpwork, SiViber } from 'react-icons/si'
+import { SiGithub, SiLinkedin, SiUpwork, SiViber, SiWhatsapp, SiGooglemeet } from 'react-icons/si'
+import { createPortal } from 'react-dom'
+import { LuX, LuCalendarClock } from 'react-icons/lu'
 
 // Messages go through FormSubmit (formsubmit.co): free, no account, no key,
 // no monthly cap. The first message ever sent triggers a one-time
 // "Activate Form" email to the inbox below.
 const INBOX = 'connect.jaimedelacruziii@gmail.com'
+const PHONE = '+63 993-559-6199'
+const CHATS = [
+  { label: 'Viber', href: 'viber://chat?number=%2B639935596199', icon: SiViber, bg: 'bg-[#7360f2]' },
+  { label: 'WhatsApp', href: 'https://wa.me/639935596199', icon: SiWhatsapp, bg: 'bg-[#25d366]' },
+]
+// Google Calendar appointment schedule (booking page). Each booking adds a
+// Google Meet link automatically. Paste the schedule's share link here.
+const BOOKING_URL = ''
+
+function BookingModal({ onClose }){
+  React.useEffect(() => {
+    const onKey = e => e.key === 'Escape' && onClose()
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = '' }
+  }, [onClose])
+  const src = BOOKING_URL && `${BOOKING_URL}${BOOKING_URL.includes('?') ? '&' : '?'}gv=true`
+  return createPortal(
+    <div onClick={onClose} className="fixed inset-0 z-[999999] flex items-center justify-center bg-black/70 p-3 backdrop-blur-sm">
+      <div role="dialog" aria-modal="true" aria-label="Schedule a call" onClick={e => e.stopPropagation()} className="flex h-[min(90vh,46rem)] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
+        <div className="flex items-center gap-3 border-b border-slate-200 px-5 py-3">
+          <SiGooglemeet className="h-5 w-5 text-[#00897b]" />
+          <div className="flex-1"><p className="text-sm font-bold text-slate-900">Schedule a call with Jaime</p><p className="text-xs text-slate-500">30 minutes · Google Meet link is added to your invite</p></div>
+          <button type="button" onClick={onClose} aria-label="Close" className="text-slate-500 hover:text-slate-900"><LuX className="h-5 w-5" /></button>
+        </div>
+        {src ? (
+          <iframe src={src} title="Book a call" className="w-full flex-1 border-0" />
+        ) : (
+          <div className="flex flex-1 flex-col items-center justify-center gap-3 p-8 text-center text-slate-600">
+            <LuCalendarClock className="h-10 w-10 text-slate-400" />
+            <p className="max-w-sm text-sm">The booking calendar is being set up. Email <a className="font-semibold underline" href={`mailto:${INBOX}`}>{INBOX}</a> and I'll send times that work.</p>
+          </div>
+        )}
+      </div>
+    </div>,
+    document.body
+  )
+}
+
 const NEEDS = ['Automation & integrations', 'CRM / GoHighLevel setup', 'Funnels & landing pages', 'Internal tool or dashboard', 'Ongoing ops support']
 const ROLES = ['Project', 'Part-time', 'Full-time']
 
@@ -15,6 +56,7 @@ export default function Contact(){
   const [note, setNote] = useState('')
   const [needs, setNeeds] = useState([])
   const [role, setRole] = useState('Project')
+  const [booking, setBooking] = useState(false)
   const toggle = n => setNeeds(v => (v.includes(n) ? v.filter(x => x !== n) : [...v, n]))
 
   const onSubmit = async (e) => {
@@ -78,9 +120,12 @@ export default function Contact(){
                 <a className="text-text-brown dark:text-text-cream hover:text-accent transition-colors" href={`mailto:${INBOX}`}>{INBOX}</a>
               </li>
               <li className="flex items-center gap-3">
-                {/* Viber: opens a chat in the Viber app */}
-                <SiViber className="h-5 w-5 text-[#7360f2]" aria-hidden="true" />
-                <a className="text-text-brown dark:text-text-cream hover:text-accent transition-colors" href="viber://chat?number=%2B639935596199" title="Chat on Viber">Viber: +63 993-559-6199</a>
+                {CHATS.map(({ label, href, icon: Icon, bg }) => (
+                  <a key={label} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" aria-label={`Message me on ${label}`} title={label} className={`flex h-9 w-9 items-center justify-center rounded-full text-white shadow-sm transition-transform hover:-translate-y-0.5 ${bg}`}>
+                    <Icon className="h-[18px] w-[18px]" />
+                  </a>
+                ))}
+                <span className="text-text-brown dark:text-text-cream">{PHONE}</span>
               </li>
               {/* Social icons row */}
               <li className="pt-2">
@@ -115,6 +160,14 @@ export default function Contact(){
                 </div>
               </li>
             </ul>
+
+            <div className="mt-8 rounded-2xl border border-text-brown/10 p-5 dark:border-text-cream/10">
+              <p className="flex items-center gap-2 font-heading font-bold text-text-brown dark:text-text-cream"><SiGooglemeet className="h-5 w-5 text-[#00897b]" /> Prefer to talk it through?</p>
+              <p className="mt-1 text-sm text-text-gray dark:text-text-cream/60">Pick a time on my calendar. You'll get a Google Meet invite right away.</p>
+              <button type="button" onClick={() => setBooking(true)} className="mt-4 flex items-center gap-2 rounded-lg bg-text-brown px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brown-700 dark:bg-text-cream dark:text-darker-bg dark:hover:bg-white">
+                <LuCalendarClock className="h-4 w-4" /> Schedule a call
+              </button>
+            </div>
           </div>
 
           {/* Right: Send a Message */}
@@ -161,6 +214,7 @@ export default function Contact(){
           </div>
         </div>
       </motion.div>
+      {booking && <BookingModal onClose={() => setBooking(false)} />}
     </section>
   )
 }
