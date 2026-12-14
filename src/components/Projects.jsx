@@ -459,7 +459,7 @@ function FilmStrip({ gallery, start = 0 }){
     </ul>
   )
   return (
-    <div className="marquee w-screen overflow-hidden py-2" onClick={e => e.stopPropagation()}>
+    <div className="marquee w-screen overflow-hidden py-2" style={{ maskImage: "none", WebkitMaskImage: "none" }} onClick={e => e.stopPropagation()}>
       <div className="marquee-track marquee-reverse flex w-max" style={{ '--marquee-duration': `${half.length * 9}s` }}>
         {row(0)}{row(1)}
       </div>

@@ -28,7 +28,7 @@ const order = groups.flat().map(i => i.id)
 const socials = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/jaimedelacruziii/', icon: LuLinkedin },
   { label: 'GitHub', href: 'https://github.com/hajiwari', icon: LuGithub },
-  { label: 'Email', href: 'mailto:office.jaimedelacruziii@gmail.com', icon: LuMail },
+  { label: 'Email', href: 'mailto:connect.jaimedelacruziii@gmail.com', icon: LuMail },
 ]
 
 function useActiveSection(){

@@ -13,7 +13,7 @@ import useIsDesktop from '../hooks/useIsDesktop'
 const socials = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/jaimedelacruziii/', icon: LuLinkedin },
   { label: 'GitHub', href: 'https://github.com/hajiwari', icon: LuGithub },
-  { label: 'Email', href: 'mailto:office.jaimedelacruziii@gmail.com', icon: LuMail },
+  { label: 'Email', href: 'mailto:connect.jaimedelacruziii@gmail.com', icon: LuMail },
 ]
 
 const ease = [0.22, 1, 0.36, 1]
