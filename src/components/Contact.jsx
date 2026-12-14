@@ -15,7 +15,7 @@ const CHATS = [
 ]
 // Google Calendar appointment schedule (booking page). Each booking adds a
 // Google Meet link automatically. Paste the schedule's share link here.
-const BOOKING_URL = ''
+const BOOKING_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2urLo9s7WNQPuqHHh08dlLhfdqljYiJvLK8H7hDs07wK0loQZ188dT-L-XEigz_seAQoWXSLj-'
 
 function BookingModal({ onClose }){
   React.useEffect(() => {
@@ -30,7 +30,7 @@ function BookingModal({ onClose }){
       <div role="dialog" aria-modal="true" aria-label="Schedule a call" onClick={e => e.stopPropagation()} className="flex h-[min(90vh,46rem)] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
         <div className="flex items-center gap-3 border-b border-slate-200 px-5 py-3">
           <SiGooglemeet className="h-5 w-5 text-[#00897b]" />
-          <div className="flex-1"><p className="text-sm font-bold text-slate-900">Schedule a call with Jaime</p><p className="text-xs text-slate-500">30 minutes · Google Meet link is added to your invite</p></div>
+          <div className="flex-1"><p className="text-sm font-bold text-slate-900">Schedule a call with Jaime</p><p className="text-xs text-slate-500">60 minutes · Google Meet link is added to your invite</p></div>
           <button type="button" onClick={onClose} aria-label="Close" className="text-slate-500 hover:text-slate-900"><LuX className="h-5 w-5" /></button>
         </div>
         {src ? (
