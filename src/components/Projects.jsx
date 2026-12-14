@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { createPortal } from 'react-dom'
 import { LuArrowUpRight } from 'react-icons/lu'
 import { toolsByName } from '../data/tools'
+import FunnelTemplates, { templateCount, nicheCount } from './FunnelTemplates'
 
 // ---------------------------------------------------------------------------
 // Data
@@ -43,6 +44,34 @@ const funnels = [
     tagline: 'Quiz opt-in and thank-you flow',
     text: 'Four-question roof estimate quiz, then a thank-you page that sets up the call, with the lead and its answers synced back to the pipeline.',
     stats: [['2', 'Pages'], ['Quiz', '4 questions'], ['GHL', 'Built in']],
+  },
+  {
+    niche: 'Cosmetic dentistry', place: 'San Antonio, TX', src: F + 'dougherty.webp', images: [F + 'dougherty.webp', F + 'dougherty-book.webp'],
+    href: 'https://partners.doughertycosmeticdentistry.com/opt-in',
+    tagline: 'VSL opt-in and booking flow',
+    text: 'Long-form smile makeover page with a doctor video, treatment options and objection handling, then a two-step form that hands off to the practice calendar.',
+    stats: [['2', 'Pages'], ['VSL', 'Opt-in'], ['GHL', 'Built in']],
+  },
+  {
+    niche: 'Solar', place: 'Maine', src: F + 'suncovia.webp', images: [F + 'suncovia.webp', F + 'suncovia-book.webp'],
+    href: 'https://start.suncovia.com/opt-in',
+    tagline: 'Qualifying survey and booking',
+    text: 'Homeowner survey that screens for fit before anything else, then a "you qualify" booking page for a virtual solar assessment.',
+    stats: [['2', 'Pages'], ['Survey', 'Qualifies'], ['GHL', 'Built in']],
+  },
+  {
+    niche: 'Window replacement', place: 'Georgia', src: F + 'windowc.webp', images: [F + 'windowc.webp', F + 'windowc-book.webp'],
+    href: 'https://start.windowcomfort.com/guaranteed-new',
+    tagline: 'Picture quiz and estimate booking',
+    text: 'One-screen picture quiz for a free window estimate, followed by step two: booking the in-home consultation on the calendar.',
+    stats: [['2', 'Pages'], ['Quiz', 'Picture'], ['GHL', 'Built in']],
+  },
+  {
+    niche: 'Singles social club', place: 'Tampa, FL', src: F + 'events.webp', images: [F + 'events.webp'],
+    href: 'https://start.eventsandadventures.com/tampa-new',
+    tagline: 'City membership page',
+    text: 'Long-scroll membership page for one city: video intro, member benefits, trips, local events and reviews, with join buttons all the way down.',
+    stats: [['VSL', 'Sales page'], ['Local', 'City page'], ['GHL', 'Built in']],
   },
   {
     niche: 'HVAC', place: 'Treasure Coast, FL', src: F + 'airdocs.webp', images: [F + 'airdocs.webp', F + 'airdocs-ty.webp'],
@@ -755,6 +784,27 @@ export default function Projects(){
           >
             <FunnelCarousel pages={funnels} onPick={setFunnel} />
           </BentoCard>
+
+          <motion.article
+            id="templates"
+            {...reveal}
+            transition={{ duration: 0.5, ease, delay: 0.25 }}
+            className="relative min-w-0 scroll-mt-28 rounded-3xl surface ring-1 ring-text-brown/10 dark:ring-text-cream/10 p-4 sm:p-6 md:col-span-3"
+          >
+            <div className="flex flex-wrap items-end justify-between gap-3 px-2 sm:px-0">
+              <div>
+                <IconTiles names={['React', 'Tailwind']} />
+                <h3 className="mt-4 text-xl font-heading font-semibold text-text-brown dark:text-text-cream">Funnel templates</h3>
+                <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-text-gray dark:text-text-cream/70">
+                  The same funnel patterns, rebuilt from scratch with made-up brands. Pick a page and a niche, switch to mobile, and click through it: the quiz, forms and calendar all work.
+                </p>
+              </div>
+              <p className="text-xs text-text-gray dark:text-text-cream/55">{templateCount} templates · {nicheCount} niches · demo only, nothing is sent</p>
+            </div>
+            <div className="mt-5">
+              <FunnelTemplates />
+            </div>
+          </motion.article>
         </div>
 
         <div id="design" className="mt-14 scroll-mt-28 space-y-10">

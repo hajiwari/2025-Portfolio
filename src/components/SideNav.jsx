@@ -2,7 +2,7 @@ import React from 'react'
 import { motion } from 'framer-motion'
 import {
   LuHouse, LuLayers, LuBriefcase, LuFolderOpen, LuWorkflow, LuLayoutDashboard,
-  LuPanelsTopLeft, LuPalette, LuMail, LuLinkedin, LuGithub, LuSun, LuMoon,
+  LuPanelsTopLeft, LuLayoutTemplate, LuPalette, LuMail, LuLinkedin, LuGithub, LuSun, LuMoon,
 } from 'react-icons/lu'
 
 // Fixed left rail on large screens. Every link is a normal #hash anchor, so
@@ -19,6 +19,7 @@ export const groups = [
     { id: 'systems', label: 'Automations', icon: LuWorkflow, sub: true },
     { id: 'web', label: 'Ops dashboard', icon: LuLayoutDashboard, sub: true },
     { id: 'funnels', label: 'Client funnels', icon: LuPanelsTopLeft, sub: true },
+    { id: 'templates', label: 'Funnel templates', icon: LuLayoutTemplate, sub: true },
     { id: 'design', label: 'Ad design', icon: LuPalette, sub: true },
   ],
   [{ id: 'contact', label: 'Contact', icon: LuMail }],
@@ -89,7 +90,7 @@ function NavLink({ id, label, icon: Icon, sub, active }){
       href={`#${id}`}
       aria-current={on ? 'true' : undefined}
       className={`relative z-0 flex items-center gap-3.5 rounded-xl no-underline transition-colors duration-300 ${
-        sub ? 'py-2 pl-9 pr-3 text-sm [@media(max-height:900px)]:py-1.5 [@media(max-height:800px)]:py-1' : 'px-4 py-3 text-[15px] font-medium [@media(max-height:900px)]:py-2.5'
+        sub ? 'py-2 pl-9 pr-3 text-sm [@media(max-height:900px)]:py-1.5 [@media(max-height:800px)]:!py-1' : 'px-4 py-3 text-[15px] font-medium [@media(max-height:900px)]:py-2.5 [@media(max-height:800px)]:!py-2'
       } ${on ? 'text-text-brown dark:text-text-cream' : 'text-text-gray hover:text-text-brown dark:text-text-cream/60 dark:hover:text-text-cream'}`}
     >
       {on && (
@@ -114,18 +115,18 @@ export default function SideNav(){
       initial={{ x: -24, opacity: 0 }}
       animate={{ x: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col overflow-y-auto border-r border-text-brown/10 bg-[#faf6ef]/85 px-5 pb-5 pt-6 backdrop-blur-md dark:border-text-cream/10 dark:bg-black/75 lg:flex [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [@media(max-height:900px)]:pt-4 [@media(max-height:800px)]:pb-2"
+      className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col overflow-y-auto border-r border-text-brown/10 bg-[#faf6ef]/85 px-5 pb-5 pt-6 backdrop-blur-md dark:border-text-cream/10 dark:bg-black/75 lg:flex [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [@media(max-height:900px)]:pt-4 [@media(max-height:800px)]:!pb-2"
       aria-label="Sections"
     >
       <a href="#home" className="group flex flex-col items-center text-center no-underline">
         {/* Theme-aware glow behind the bust (the image itself is transparent). */}
-        <span className="relative flex h-44 w-full shrink-0 justify-center [@media(max-height:900px)]:h-32 [@media(max-height:800px)]:h-28 bg-[radial-gradient(closest-side,rgba(255,255,255,.9),rgba(233,220,200,.45)_60%,transparent)] dark:bg-[radial-gradient(closest-side,rgba(186,142,100,.25),rgba(186,142,100,.06)_60%,transparent)]">
+        <span className="relative flex h-44 w-full shrink-0 justify-center [@media(max-height:900px)]:h-32 [@media(max-height:800px)]:!h-24 bg-[radial-gradient(closest-side,rgba(255,255,255,.9),rgba(233,220,200,.45)_60%,transparent)] dark:bg-[radial-gradient(closest-side,rgba(186,142,100,.25),rgba(186,142,100,.06)_60%,transparent)]">
           <img
             src="/avatar.webp"
             alt="Illustrated avatar of Jaime"
             width="151"
             height="176"
-            className="h-44 w-auto [@media(max-height:900px)]:h-32 [@media(max-height:800px)]:h-28 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-2 group-hover:scale-105"
+            className="h-44 w-auto [@media(max-height:900px)]:h-32 [@media(max-height:800px)]:!h-24 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-2 group-hover:scale-105"
           />
         </span>
         <span className="mt-2 text-xl font-heading font-bold text-text-brown dark:text-text-cream">Jaime Dela Cruz III</span>
