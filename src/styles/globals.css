@@ -234,7 +234,7 @@ nav a {
 
 /* Opaque card surface. The center scroll line runs behind content, so cards
    need a solid fill to hide it cleanly. */
-.surface { background-color: #fbf6ee; }
+.surface { background-color: #ffffff; }
 .dark .surface { background-color: #1a1411; }
 
 /* Animated criss-cross squares background (Projects section only) */

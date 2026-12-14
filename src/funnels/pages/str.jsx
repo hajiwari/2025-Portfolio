@@ -14,7 +14,7 @@ function Main(){
       <section className="px-4 pb-6 pt-6 text-center text-white" style={{ background: SLATE }}>
         <h1 className="mx-auto max-w-2xl text-2xl font-bold leading-snug sm:text-4xl">Enjoy Our Free Training: How We Can Help You Find &amp; Buy A Cash-Flowing, Tax-Saving Short-Term Rental</h1>
         <p className="mx-auto mt-3 max-w-2xl text-xs">Scroll down to apply and speak to an expert on our team. Our team finds, vets, designs and gives you a profitable, tax-advantaged rental completely done for you, even with zero experience.</p>
-        <VideoMock look="overlay" className="mx-auto mt-5 max-w-lg rounded-md" left={u('1758611974917-f7f7a58b74b0', 600)} right={u('1560250097-0b93528c311a', 600)} caption={['real estate into monthly income', 'we find and vet the property', 'then design and list it for you']} />
+        <VideoMock look="overlay" className="mx-auto mt-5 max-w-lg rounded-md" />
         <a href="#apply" onClick={jump('apply')} className="mx-auto mt-5 block w-fit rounded-md px-8 py-2 text-sm font-bold shadow-[0_0_20px_rgba(233,160,75,.55)]" style={{ background: ORANGE }}>See If I Qualify<span className="block text-[8px] font-normal">CLICK HERE</span></a>
       </section>
       <section className="py-4 text-center">

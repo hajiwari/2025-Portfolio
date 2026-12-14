@@ -40,7 +40,7 @@ function Video({ img, label, banner }){
   const [on, setOn] = React.useState(false)
   return (
     <button type="button" onClick={() => setOn(v => !v)} className="group relative block overflow-hidden">
-      <img src={u(img, 500)} alt="" className="aspect-video w-full object-cover" />
+      <span className="block aspect-video w-full bg-slate-900" />
       {banner && <span className="absolute inset-x-0 top-0 bg-black/70 py-1 text-[11px] font-extrabold text-white">MY FIRST 30 DAYS</span>}
       <span className="absolute inset-0 flex items-center justify-center bg-black/10">
         {on ? <span className="rounded bg-black/70 px-2 py-1 text-[10px] text-white">Playing · {label}</span> : <span className="flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white transition-transform group-hover:scale-110"><LuPlay className="ml-0.5 h-4 w-4 fill-current" /></span>}

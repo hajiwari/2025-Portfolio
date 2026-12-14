@@ -43,7 +43,7 @@ export default function Contact(){
   }
 
   return (
-    <section id="contact" className="py-16 bg-text-cream dark:bg-darker-bg">
+    <section id="contact" className="py-16 bg-white dark:bg-darker-bg">
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -114,22 +114,22 @@ export default function Contact(){
               {/* Name */}
               <div className="space-y-2">
                 <label htmlFor="name" className="block text-sm font-medium text-text-brown dark:text-text-cream">Name</label>
-                <input id="name" type="text" name="name" required className="w-full p-3 rounded-lg border border-text-gray dark:border-text-brown bg-text-cream dark:bg-text-brown text-text-brown dark:text-text-cream focus:outline-none focus:border-brown-600 focus:ring-1 focus:ring-brown-600 dark:focus:border-brown-400 dark:focus:ring-brown-400" />
+                <input id="name" type="text" name="name" required className="w-full p-3 rounded-lg border border-text-gray dark:border-text-brown bg-white dark:bg-text-brown text-text-brown dark:text-text-cream focus:outline-none focus:border-brown-600 focus:ring-1 focus:ring-brown-600 dark:focus:border-brown-400 dark:focus:ring-brown-400" />
               </div>
               {/* Email */}
               <div className="space-y-2">
                 <label htmlFor="email" className="block text-sm font-medium text-text-brown dark:text-text-cream">Email</label>
-                <input id="email" type="email" name="email" required className="w-full p-3 rounded-lg border border-text-gray dark:border-text-brown bg-text-cream dark:bg-text-brown text-text-brown dark:text-text-cream focus:outline-none focus:border-brown-600 focus:ring-1 focus:ring-brown-600 dark:focus:border-brown-400 dark:focus:ring-brown-400" />
+                <input id="email" type="email" name="email" required className="w-full p-3 rounded-lg border border-text-gray dark:border-text-brown bg-white dark:bg-text-brown text-text-brown dark:text-text-cream focus:outline-none focus:border-brown-600 focus:ring-1 focus:ring-brown-600 dark:focus:border-brown-400 dark:focus:ring-brown-400" />
               </div>
               {/* Subject */}
               <div className="space-y-2">
                 <label htmlFor="subject" className="block text-sm font-medium text-text-brown dark:text-text-cream">Subject</label>
-                <input id="subject" type="text" name="subject" required className="w-full p-3 rounded-lg border border-text-gray dark:border-text-brown bg-text-cream dark:bg-text-brown text-text-brown dark:text-text-cream focus:outline-none focus:border-brown-600 focus:ring-1 focus:ring-brown-600 dark:focus:border-brown-400 dark:focus:ring-brown-400" />
+                <input id="subject" type="text" name="subject" required className="w-full p-3 rounded-lg border border-text-gray dark:border-text-brown bg-white dark:bg-text-brown text-text-brown dark:text-text-cream focus:outline-none focus:border-brown-600 focus:ring-1 focus:ring-brown-600 dark:focus:border-brown-400 dark:focus:ring-brown-400" />
               </div>
               {/* Message */}
               <div className="space-y-2">
                 <label htmlFor="message" className="block text-sm font-medium text-text-brown dark:text-text-cream">Message</label>
-                <textarea id="message" name="message" rows={4} required className="w-full p-3 rounded-lg border border-text-gray dark:border-text-brown bg-text-cream dark:bg-text-brown text-text-brown dark:text-text-cream focus:outline-none focus:border-brown-600 focus:ring-1 focus:ring-brown-600 dark:focus:border-brown-400 dark:focus:ring-brown-400 resize-none"></textarea>
+                <textarea id="message" name="message" rows={4} required className="w-full p-3 rounded-lg border border-text-gray dark:border-text-brown bg-white dark:bg-text-brown text-text-brown dark:text-text-cream focus:outline-none focus:border-brown-600 focus:ring-1 focus:ring-brown-600 dark:focus:border-brown-400 dark:focus:ring-brown-400 resize-none"></textarea>
               </div>
               <button type="submit" disabled={status === 'sending'} className="w-full bg-accent hover:bg-brown-600 text-text-cream px-6 py-3 rounded-lg shadow-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
                 {status === 'sending' ? 'Sending...' : 'Send Message'}

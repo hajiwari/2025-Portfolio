@@ -114,7 +114,7 @@ export default function SideNav(){
       initial={{ x: -24, opacity: 0 }}
       animate={{ x: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col overflow-y-auto border-r border-text-brown/10 bg-[#faf6ef]/85 px-5 pb-5 pt-6 backdrop-blur-md dark:border-text-cream/10 dark:bg-black/75 lg:flex [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [@media(max-height:900px)]:pt-4 [@media(max-height:800px)]:!pb-2"
+      className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col overflow-y-auto border-r border-text-brown/10 bg-white/85 px-5 pb-5 pt-6 backdrop-blur-md dark:border-text-cream/10 dark:bg-black/75 lg:flex [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [@media(max-height:900px)]:pt-4 [@media(max-height:800px)]:!pb-2"
       aria-label="Sections"
     >
       <a href="#home" className="group flex flex-col items-center text-center no-underline">

@@ -577,7 +577,7 @@ export default function Projects(){
   }, [])
 
   return (
-    <section id="projects" className="py-14 bg-text-cream dark:bg-darker-bg projects-criss-cross overflow-hidden">
+    <section id="projects" className="py-14 bg-white dark:bg-darker-bg projects-criss-cross overflow-hidden">
       <div className="max-w-6xl mx-auto px-6 relative z-10">
         <div className="md:w-1/2 md:pr-14 md:text-right">
           <motion.h2 {...reveal} transition={{ duration: 0.5, ease }} className="text-2xl md:text-3xl font-heading font-bold tracking-wide text-text-brown dark:text-text-cream">

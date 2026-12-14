@@ -151,7 +151,7 @@ export default function IntroRun(){
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.45, ease } }}
           onClick={finish}
-          className="fixed inset-0 z-[100000] flex cursor-pointer items-center bg-text-cream dark:bg-darker-bg"
+          className="fixed inset-0 z-[100000] flex cursor-pointer items-center bg-white dark:bg-darker-bg"
           role="presentation"
         >
           <LoopCanvas className="absolute inset-0" />

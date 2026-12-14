@@ -123,7 +123,7 @@ export default function App(){
   }, [])
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-text-cream text-text-brown dark:bg-darker-bg dark:text-text-cream font-body">
+    <div className="relative min-h-screen flex flex-col bg-white text-text-brown dark:bg-darker-bg dark:text-text-cream font-body">
       {/* Center progress line: under the hero down to Contact */}
       <IntroRun />
       {/* Hairline loops behind the whole page, rail included; hidden over Projects */}

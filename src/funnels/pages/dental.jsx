@@ -51,7 +51,7 @@ function Main({ go }){
         <Kicker>COSMETIC DENTISTRY · YOUR AREA</Kicker>
         <h1 className="mx-auto mt-3 max-w-xl text-3xl font-bold leading-tight sm:text-[2.3rem]">Unhappy With Your Smile? <I>See What's Possible</I> Before Anything Is Permanent</h1>
         <p className="mx-auto mt-3 max-w-lg text-[11px] text-white/80">Watch our lead dentist explain the smile options available today, from no-prep and minimal-prep veneers to more conservative treatments, and how he designs your new smile <b>with you</b> so it looks natural and fits your face.</p>
-        <VideoMock className="mx-auto mt-5 max-w-lg rounded-md ring-1 ring-[#b8965a]" pill="bg-black/70 text-white ring-[#b8965a]" left={u('1662850886700-4ec19bd30d11', 600)} right={u('1758691463582-11aea602cd4a', 600)} caption={['big reputation in town', 'we design it with you', 'nothing is permanent until you approve']} />
+        <VideoMock className="mx-auto mt-5 max-w-lg rounded-md ring-1 ring-[#b8965a]" pill="bg-black/70 text-white ring-[#b8965a]" />
         <div className="mt-6"><GoldBtn onClick={jump('book')} sub="Answer a few quick questions · No obligation">Book My Complimentary Smile Consultation</GoldBtn></div>
         <p className="mt-4 text-[10px] text-white/70"><span style={{ color: GOLD }}>★★★★★</span> 400+ Five-Star Reviews &nbsp; ✓ Preview Your Smile First &nbsp; ✓ Financing Available</p>
       </section>

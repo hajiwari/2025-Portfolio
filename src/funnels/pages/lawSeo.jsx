@@ -66,7 +66,7 @@ function Main(){
         <p className="text-[9px] tracking-[0.25em] text-white/60">✳ A LAW FIRM - NOT AN AGENCY ✳</p>
         <h1 className="mx-auto mt-3 max-w-xl font-baskerville text-3xl leading-snug sm:text-4xl">Enjoy Our Free Training: How We Can Help Your Law Firm <span style={{ color: BLUE }}>Get More Cases From Google &amp; AI Search</span></h1>
         <p className="mx-auto mt-3 max-w-xl text-[11px] italic text-white/80">Watch our team share how our own personal injury firm got burned by SEO agencies, built its own system, and hit 17,400 Google clicks in 65 days. Then scroll down to see if your county is still available.</p>
-        <VideoMock className="mx-auto mt-6 max-w-lg rounded-md" left={u('1607569708758-0270aa4651bd', 600)} right={u('1560250097-0b93528c311a', 600)} pill="bg-black/80 text-white" caption={['working personal injury', 'we tested it on our own firm', 'and the clicks kept climbing', 'one firm per county']} />
+        <VideoMock className="mx-auto mt-6 max-w-lg rounded-md" pill="bg-black/80 text-white" />
         <a href="#qualify" onClick={jump('qualify')} className="mx-auto mt-6 block w-fit rounded-sm bg-[#e8a33d] px-8 py-2 text-[11px] font-bold tracking-widest text-[#0b1430]">⊕ CHECK MY COUNTY<span className="block text-[8px] font-normal opacity-80">SEE IF IT'S STILL OPEN</span></a>
       </section>
       <Marquee seconds={30} className="border-y border-slate-900 py-2 font-baskerville text-sm text-slate-800">

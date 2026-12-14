@@ -52,7 +52,7 @@ function Main(){
       <section className="px-4 pb-6 pt-6 text-center text-white" style={{ background: NAVY }}>
         <h1 className="mx-auto max-w-2xl text-2xl font-bold leading-snug sm:text-4xl">Enjoy Our Free Training: How We Help Successful Professionals Find &amp; Own The Right Franchise</h1>
         <p className="mx-auto mt-3 max-w-2xl text-xs">Scroll down to book your free Business Ownership Strategy Session with an expert on our team. We learn your goals, experience, finances and lifestyle, then help you explore vetted franchise brands that actually fit you. It costs you nothing, because the franchise brands pay us.</p>
-        <VideoMock look="overlay" className="mx-auto mt-5 max-w-lg rounded-md" left={u('1713947506048-80f76419b2fe', 600)} right={u('1640531005390-38bd92755d6a', 600)} caption={['earners become business owners', 'it starts with fit, not brands', 'we do the vetting for you']} />
+        <VideoMock look="overlay" className="mx-auto mt-5 max-w-lg rounded-md" />
         <a href="#apply" onClick={jump('apply')} className="mx-auto mt-5 block w-fit rounded-sm px-8 py-2 text-sm font-bold shadow-[0_0_20px_rgba(233,162,59,.5)]" style={{ background: ORANGE }}>See If I Qualify<span className="block text-[8px] font-normal">CLICK HERE</span></a>
       </section>
       <section className="bg-[#f6f2ea] px-4 py-5 text-center">

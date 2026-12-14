@@ -48,7 +48,7 @@ function Main({ go }){
           <Logo />
           <M className="mt-6 text-white sm:text-5xl">Singles In Your City!</M>
           <p className="mx-auto mt-3 max-w-xl text-sm italic">Are you a <b>single professional</b> craving real fun, real adventure, and real connection? Start your journey here and find out why joining is the best decision you can make for your social life.</p>
-          <VideoMock className="mx-auto mt-5 max-w-md" pill="text-white ring-[#f26a35]" left={u('1630939687530-241d630735df', 600)} right={u('1648474484044-bb82df2f5a1f', 600)} caption={['outside of work and', 'we plan it, you just show up', 'thirty events every month']} />
+          <VideoMock className="mx-auto mt-5 max-w-md" pill="text-white ring-[#f26a35]" />
           <p className="mt-4 text-[11px] italic leading-relaxed">✨ 30+ Local Singles Events Every Month<br />🌍 Exclusive Group Travel to Amazing Destinations<br />💛 A Natural Way to Meet Someone Special</p>
           <div className="mt-4"><Pill onClick={join}>Join The Club Today</Pill></div>
         </div>

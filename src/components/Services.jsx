@@ -90,7 +90,7 @@ export default function Services(){
   const close = React.useCallback(() => setOpen(null), [])
 
   return (
-    <section id="services" className="py-14 bg-brown-100 dark:bg-dark-bg">
+    <section id="services" className="py-14 bg-white dark:bg-dark-bg">
       <div className="relative z-10 max-w-6xl mx-auto px-6">
         {/* The only animated part: the header */}
         <div className="overflow-hidden">

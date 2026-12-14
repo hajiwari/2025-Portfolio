@@ -1,6 +1,6 @@
 import React from 'react'
 import {
-  LuVolume2, LuVolumeX, LuClock, LuPhone, LuVideo, LuChevronLeft, LuChevronRight, LuGlobe, LuCheck,
+  LuVolume2, LuVolumeX, LuPlay, LuClock, LuPhone, LuVideo, LuChevronLeft, LuChevronRight, LuGlobe, LuCheck,
   LuChevronDown, LuLock, LuCalendarDays,
 } from 'react-icons/lu'
 
@@ -53,24 +53,15 @@ export function Marquee({ children, seconds = 40, className = '', reverse = fals
   )
 }
 
-// Sales video stand-in: a two-person call recording with a caption line that
-// runs while "playing". Two looks: the small unmute pill, or the big blue
-// autoplay overlay.
-const CAPTIONS = ['so here is what we found', 'when we tested it ourselves', 'the results came in fast', 'and that is why it works', 'let me walk you through it']
-export function VideoMock({ left, right, look = 'pill', pill = 'bg-black/70 text-white', frame = 'bg-black', caption = CAPTIONS, className = '', single }){
+// Sales video stand-in: a blank player frame (no people, no captions) with
+// the unmute pill or the big blue autoplay overlay and a progress bar.
+export function VideoMock({ look = 'pill', pill = 'bg-black/70 text-white', frame = 'bg-black', className = '' }){
   const [on, setOn] = React.useState(false)
-  const [i, setI] = React.useState(0)
-  React.useEffect(() => {
-    const t = setInterval(() => setI(x => (x + 1) % caption.length), 1600)
-    return () => clearInterval(t)
-  }, [caption.length])
   return (
-    <div className={`relative overflow-hidden ${frame} ${className}`}>
-      <div className={`grid ${single ? '' : 'grid-cols-2'} gap-1 px-0 pt-8 sm:pt-10`}>
-        <img src={left} alt="" className="aspect-[4/3] w-full object-cover" />
-        {!single && <img src={right} alt="" className="aspect-[4/3] w-full object-cover" />}
-      </div>
-      <p className="py-5 text-center text-sm font-semibold text-white sm:text-base">{caption[i]}</p>
+    <div className={`relative aspect-video overflow-hidden ${frame} ${className}`}>
+      <span className="absolute inset-0 flex items-center justify-center">
+        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/25"><LuPlay className="ml-1 h-7 w-7 text-white/70" /></span>
+      </span>
       {look === 'pill' && (
         <button type="button" onClick={() => setOn(v => !v)} className={`absolute left-3 top-3 flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold ring-1 ring-white/60 ${pill}`}>
           {on ? <LuVolume2 className="h-4 w-4" /> : <LuVolumeX className="h-4 w-4" />} {on ? 'Sound on (demo)' : 'Click to Unmute'}
