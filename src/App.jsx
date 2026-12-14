@@ -13,7 +13,7 @@ import IntroRun from './components/IntroRun'
 import SideNav from './components/SideNav'
 import LoopCanvas from './components/LoopCanvas'
 
-const SECTIONS = ['home', 'services', 'experience', 'projects', 'web', 'systems', 'funnels', 'templates', 'design', 'contact']
+const SECTIONS = ['home', 'services', 'experience', 'projects', 'web', 'systems', 'funnels', 'design', 'contact']
 
 export default function App(){
   // Enhanced smooth scroll management with proper top positioning

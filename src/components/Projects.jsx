@@ -3,13 +3,15 @@ import { motion } from 'framer-motion'
 import { createPortal } from 'react-dom'
 import { LuArrowUpRight } from 'react-icons/lu'
 import { toolsByName } from '../data/tools'
-import FunnelTemplates, { templateCount, nicheCount } from './FunnelTemplates'
+import { FUNNELS } from '../funnels'
+
+const FunnelPlayer = React.lazy(() => import('../funnels/FunnelPlayer'))
 
 // ---------------------------------------------------------------------------
 // Data
 // ---------------------------------------------------------------------------
 
-// Real screens: GoHighLevel workflows, Zapier zaps, live client funnels and
+// Real screens: GoHighLevel workflows, Zapier zaps, brandless funnel rebuilds and
 // the ops dashboard. Client names, contacts, revenue and agency branding are
 // blurred or cropped out before the images were exported.
 const S = '/projects/systems/'
@@ -28,100 +30,9 @@ const dashboard = {
   title: 'Ops dashboard',
   images: [S + 'dash-workflows.webp', S + 'dash-pipeline.webp', S + 'dash-client.webp'],
 }
-const F = '/projects/funnels/'
-// Live client pages. Air Docs has no link on purpose: its domain names the agency.
-const funnels = [
-  {
-    niche: 'Artificial turf', place: 'Phoenix, AZ', src: F + 'apex.webp', images: [F + 'apex.webp'],
-    href: 'https://start.apexturfaz.com/landing/',
-    tagline: 'Free-quote landing page',
-    text: 'Paid-traffic landing page for a turf installer: offer up top, proof and project photos below, one quote form that drops straight into the CRM.',
-    stats: [['Quote', 'Lead form'], ['Local', 'Service area'], ['GHL', 'Built in']],
-  },
-  {
-    niche: 'Roofing', place: 'South Florida', src: F + 'ecosmart.webp', images: [F + 'ecosmart.webp', F + 'ecosmart-ty.webp'],
-    href: 'https://start.ecosmartconstruct.com/opt-in/',
-    tagline: 'Quiz opt-in and thank-you flow',
-    text: 'Four-question roof estimate quiz, then a thank-you page that sets up the call, with the lead and its answers synced back to the pipeline.',
-    stats: [['2', 'Pages'], ['Quiz', '4 questions'], ['GHL', 'Built in']],
-  },
-  {
-    niche: 'Cosmetic dentistry', place: 'San Antonio, TX', src: F + 'dougherty.webp', images: [F + 'dougherty.webp', F + 'dougherty-book.webp'],
-    href: 'https://partners.doughertycosmeticdentistry.com/opt-in',
-    tagline: 'VSL opt-in and booking flow',
-    text: 'Long-form smile makeover page with a doctor video, treatment options and objection handling, then a two-step form that hands off to the practice calendar.',
-    stats: [['2', 'Pages'], ['VSL', 'Opt-in'], ['GHL', 'Built in']],
-  },
-  {
-    niche: 'Solar', place: 'Maine', src: F + 'suncovia.webp', images: [F + 'suncovia.webp', F + 'suncovia-book.webp'],
-    href: 'https://start.suncovia.com/opt-in',
-    tagline: 'Qualifying survey and booking',
-    text: 'Homeowner survey that screens for fit before anything else, then a "you qualify" booking page for a virtual solar assessment.',
-    stats: [['2', 'Pages'], ['Survey', 'Qualifies'], ['GHL', 'Built in']],
-  },
-  {
-    niche: 'Window replacement', place: 'Georgia', src: F + 'windowc.webp', images: [F + 'windowc.webp', F + 'windowc-book.webp'],
-    href: 'https://start.windowcomfort.com/guaranteed-new',
-    tagline: 'Picture quiz and estimate booking',
-    text: 'One-screen picture quiz for a free window estimate, followed by step two: booking the in-home consultation on the calendar.',
-    stats: [['2', 'Pages'], ['Quiz', 'Picture'], ['GHL', 'Built in']],
-  },
-  {
-    niche: 'Singles social club', place: 'Tampa, FL', src: F + 'events.webp', images: [F + 'events.webp'],
-    href: 'https://start.eventsandadventures.com/tampa-new',
-    tagline: 'City membership page',
-    text: 'Long-scroll membership page for one city: video intro, member benefits, trips, local events and reviews, with join buttons all the way down.',
-    stats: [['VSL', 'Sales page'], ['Local', 'City page'], ['GHL', 'Built in']],
-  },
-  {
-    niche: 'HVAC', place: 'Treasure Coast, FL', src: F + 'airdocs.webp', images: [F + 'airdocs.webp', F + 'airdocs-ty.webp'],
-    tagline: 'Service-call funnel',
-    text: 'AC repair and install funnel: a short opt-in for the service call and a thank-you page that sets expectations for the follow-up.',
-    stats: [['2', 'Pages'], ['Opt-in', 'Lead form'], ['GHL', 'Built in']],
-  },
-  {
-    niche: 'Roofing', place: 'Seattle area', src: F + 'mnh.webp', images: [F + 'mnh.webp'],
-    href: 'https://start.mnhroofingservices.com/opt-in',
-    tagline: 'Quiz-style opt-in',
-    text: 'A few quick questions about the roof before the contact step, so every lead lands in the CRM already qualified.',
-    stats: [['Quiz', 'Opt-in'], ['Qualified', 'Leads'], ['GHL', 'Built in']],
-  },
-  {
-    niche: 'Debt consulting', place: 'Finance', src: F + 'ffn.webp', images: [F + 'ffn.webp'],
-    href: 'https://launch.forwardfinancialnetwork.com/book-a-call',
-    tagline: 'Book-a-call page',
-    text: 'Straight-to-calendar page for a debt consultation offer: short pitch, embedded booking calendar, booked calls routed to the sales team.',
-    stats: [['Calendar', 'Embedded'], ['Calls', 'Booked direct'], ['GHL', 'Built in']],
-  },
-  {
-    niche: 'Law-firm SEO', place: 'B2B', src: F + 'dominus.webp', images: [F + 'dominus.webp'],
-    href: 'https://info.dominusseo.com/opt-in/',
-    tagline: 'Free training opt-in',
-    text: 'Video-training opt-in aimed at law-firm owners: register for the training, then get walked toward a strategy call.',
-    stats: [['Video', 'Training'], ['B2B', 'Audience'], ['GHL', 'Built in']],
-  },
-  {
-    niche: 'Franchise consulting', place: 'B2B', src: F + 'frannexus.webp', images: [F + 'frannexus.webp'],
-    href: 'https://start.frannexus.com/guaranteed',
-    tagline: 'Guarantee-led sales page',
-    text: 'Long-form page built around a results guarantee: video up top, offer breakdown and FAQs, and a call booking at the end.',
-    stats: [['VSL', 'Sales page'], ['Long', 'Form'], ['GHL', 'Built in']],
-  },
-  {
-    niche: 'Real estate investing', place: 'Short-term rentals', src: F + 'kleer.webp', images: [F + 'kleer.webp'],
-    href: 'https://start.kleercircle.com/guaranteed',
-    tagline: 'Investor sales page',
-    text: 'Sales page for a short-term-rental investing program: video, proof, offer stack and an application to book a call.',
-    stats: [['VSL', 'Sales page'], ['Apply', 'To book'], ['GHL', 'Built in']],
-  },
-  {
-    niche: 'Pet care marketing', place: 'B2B', src: F + 'dogc.webp', images: [F + 'dogc.webp'],
-    href: 'https://start.dogconnectors.com/petcare',
-    tagline: 'Offer walkthrough page',
-    text: 'Page for pet-care business owners that walks through the offer in slides, then asks them to book a call.',
-    stats: [['Slides', 'Walkthrough'], ['B2B', 'Audience'], ['GHL', 'Built in']],
-  },
-]
+// Client funnels are rebuilt natively (src/funnels): no live client pages or
+// screenshots of them are shown. Thumbnails are shots of the rebuilds.
+const funnels = FUNNELS.map(f => ({ ...f, src: f.thumb }))
 
 const galleries = [
   {
@@ -264,21 +175,21 @@ function FunnelCarousel({ pages, onPick }){
       <div
         role="button"
         tabIndex={copy > 0 ? -1 : 0}
-        aria-label={`${pg.niche} funnel details`}
+        aria-label={`Try the ${pg.niche} funnel rebuild`}
         onClick={e => { e.stopPropagation(); onPick(pg) }}
         onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); onPick(pg) } }}
         className={`group/tile relative block cursor-pointer rounded-2xl p-1.5 ${T} hover:-translate-y-1 hover:bg-brown-400/10`}
       >
         <Frame src={pg.src} imgClass={`h-72 duration-[4000ms] ease-in-out transition-[object-position] motion-reduce:transition-none group-hover/tile:object-bottom`} />
-        {pg.href && (
+        {(
           <a
-            href={pg.href}
+            href={`/?f=${pg.id}`}
             target="_blank"
             rel="noopener noreferrer"
             tabIndex={copy > 0 ? -1 : 0}
             onClick={e => e.stopPropagation()}
-            aria-label={`Open the ${pg.niche} page in a new tab`}
-            title="Open in new tab"
+            aria-label={`Open the ${pg.niche} rebuild as a full page`}
+            title="Open as a full page"
             className={`absolute right-3 top-8 flex h-8 w-8 items-center justify-center rounded-full bg-black/70 text-sm text-white opacity-0 backdrop-blur-sm ${T} group-hover/tile:opacity-100 focus:opacity-100 hover:bg-brown-400 hover:text-darker-bg`}
           >
             <LuArrowUpRight className="h-4 w-4" />
@@ -286,7 +197,7 @@ function FunnelCarousel({ pages, onPick }){
         )}
         <div className="mt-2 flex items-baseline justify-between gap-2 px-1 text-xs">
           <span className="truncate font-semibold text-text-brown dark:text-text-cream">{pg.niche}</span>
-          <span className="shrink-0 text-text-gray dark:text-text-cream/55">{pg.place}</span>
+          <span className="shrink-0 text-text-gray dark:text-text-cream/55">{pg.kind}</span>
         </div>
       </div>
     </li>
@@ -303,104 +214,6 @@ function FunnelCarousel({ pages, onPick }){
         {half(1)}
       </div>
     </div>
-  )
-}
-
-// App-card style popup for one funnel: screenshot header with a status badge,
-// niche, coloured tagline, description, stat pills and the two actions.
-function FunnelModal({ page, onClose, onViewFull }){
-  React.useEffect(() => {
-    const onKey = e => { if (e.key === 'Escape') onClose() }
-    const scrollbar = window.innerWidth - document.documentElement.clientWidth
-    document.body.style.overflow = 'hidden'
-    document.body.style.paddingRight = `${scrollbar}px`
-    document.addEventListener('keydown', onKey)
-    return () => {
-      document.body.style.overflow = ''
-      document.body.style.paddingRight = ''
-      document.removeEventListener('keydown', onKey)
-    }
-  }, [onClose])
-
-  return createPortal(
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.2 }}
-      className="fixed inset-0 z-[999998] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-      onClick={onClose}
-    >
-      <motion.div
-        role="dialog"
-        aria-modal="true"
-        aria-label={`${page.niche} funnel`}
-        initial={{ opacity: 0, y: 24, scale: 0.97 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.35, ease }}
-        onClick={e => e.stopPropagation()}
-        className="relative w-full max-w-md overflow-hidden rounded-3xl surface shadow-2xl ring-1 ring-text-brown/10 dark:ring-text-cream/10"
-      >
-        <button
-          type="button"
-          onClick={() => onViewFull(page)}
-          className="group/shot relative block h-56 w-full overflow-hidden bg-white"
-          aria-label="View the full page"
-        >
-          <img src={page.src} alt={`${page.niche} funnel page`} className="h-full w-full object-cover object-top transition-[object-position] duration-[4000ms] ease-in-out group-hover/shot:object-bottom motion-reduce:transition-none" />
-          <span className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/40 to-transparent" />
-        </button>
-        <span className={`absolute right-4 top-4 rounded-full px-2.5 py-1 text-[10px] font-bold tracking-widest ${page.href ? 'bg-emerald-500 text-white' : 'bg-black/70 text-white'}`}>
-          {page.href ? 'LIVE' : 'SCREENS'}
-        </span>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close"
-          className="absolute left-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm hover:bg-black/80"
-        >
-          <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
-        </button>
-
-        <div className="p-6">
-          <div className="flex items-baseline justify-between gap-3">
-            <h3 className="text-2xl font-heading font-bold text-text-brown dark:text-text-cream">{page.niche}</h3>
-            <span className="shrink-0 text-xs text-text-gray dark:text-text-cream/55">{page.place}</span>
-          </div>
-          <p className="mt-1 text-sm font-semibold text-brown-400">{page.tagline}</p>
-          <p className="mt-3 text-sm leading-relaxed text-text-gray dark:text-text-cream/75">{page.text}</p>
-
-          <div className="mt-5 flex flex-wrap gap-2">
-            {page.stats.map(([v, l]) => (
-              <div key={l} className="rounded-xl border border-text-brown/10 px-3 py-2 dark:border-text-cream/10">
-                <p className="text-sm font-bold text-text-brown dark:text-text-cream">{v}</p>
-                <p className="text-[10px] font-semibold uppercase tracking-widest text-text-gray dark:text-text-cream/50">{l}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-6 flex gap-2">
-            {page.href && (
-              <a
-                href={page.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-brown-400 px-4 py-2.5 text-center text-sm font-semibold text-darker-bg no-underline transition-opacity hover:opacity-90"
-              >
-                Open live page <LuArrowUpRight className="h-4 w-4" />
-              </a>
-            )}
-            <button
-              type="button"
-              onClick={() => onViewFull(page)}
-              className="flex-1 rounded-xl border border-text-brown/20 px-4 py-2.5 text-sm font-semibold text-text-brown transition-colors hover:border-brown-400 hover:text-brown-400 dark:border-text-cream/20 dark:text-text-cream"
-            >
-              View full page{page.images.length > 1 ? `s (${page.images.length})` : ''}
-            </button>
-          </div>
-        </div>
-      </motion.div>
-    </motion.div>,
-    document.body
   )
 }
 
@@ -509,7 +322,7 @@ function FunnelList({ pages, onClose, onPick }){
         <div className="flex items-center justify-between gap-4 border-b border-text-brown/10 px-6 py-4 dark:border-text-cream/10">
           <div>
             <h3 className="text-lg font-heading font-bold text-text-brown dark:text-text-cream">Client funnels</h3>
-            <p className="text-xs text-text-gray dark:text-text-cream/60">{pages.length} pages across {new Set(pages.map(p => p.niche)).size} niches · click one for details</p>
+            <p className="text-xs text-text-gray dark:text-text-cream/60">{pages.length} funnels across {new Set(pages.map(p => p.niche)).size} niches · rebuilt brandless · click one to try it</p>
           </div>
           <button type="button" onClick={onClose} aria-label="Close" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-text-brown/15 text-text-brown hover:border-brown-400 hover:text-brown-400 dark:border-text-cream/15 dark:text-text-cream">
             <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
@@ -519,7 +332,7 @@ function FunnelList({ pages, onClose, onPick }){
         <ul className="grid gap-4 overflow-y-auto p-5 sm:grid-cols-2 lg:grid-cols-3">
           {pages.map((pg, i) => (
             <motion.li
-              key={pg.src}
+              key={pg.id}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, ease, delay: 0.04 * i }}
@@ -533,19 +346,19 @@ function FunnelList({ pages, onClose, onPick }){
               >
                 <div className="relative h-40 overflow-hidden bg-white">
                   <img src={pg.src} alt="" loading="lazy" className="h-full w-full object-cover object-top transition-[object-position] duration-[3500ms] ease-in-out group-hover/item:object-bottom motion-reduce:transition-none" />
-                  <span className={`absolute right-2.5 top-2.5 rounded-full px-2 py-0.5 text-[9px] font-bold tracking-widest text-white ${pg.href ? 'bg-emerald-500' : 'bg-black/70'}`}>{pg.href ? 'LIVE' : 'SCREENS'}</span>
+                  <span className="absolute right-2.5 top-2.5 rounded-full bg-black/70 px-2 py-0.5 text-[9px] font-bold tracking-widest text-white">{pg.pages.length} {pg.pages.length > 1 ? 'PAGES' : 'PAGE'}</span>
                 </div>
                 <div className="flex flex-1 flex-col p-4">
                   <div className="flex items-baseline justify-between gap-2">
                     <p className="truncate text-sm font-heading font-bold text-text-brown dark:text-text-cream">{pg.niche}</p>
-                    <p className="shrink-0 text-[11px] text-text-gray dark:text-text-cream/55">{pg.place}</p>
+                    <p className="shrink-0 text-[11px] text-text-gray dark:text-text-cream/55">{pg.kind}</p>
                   </div>
                   <p className="mt-0.5 text-xs font-semibold text-brown-400">{pg.tagline}</p>
                   <div className="mt-3 flex items-center justify-between text-xs">
-                    <span className="text-text-gray dark:text-text-cream/60">Details →</span>
-                    {pg.href && (
-                      <a href={pg.href} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()} className="inline-flex items-center gap-1 font-semibold text-brown-400 hover:underline">
-                        Open live <LuArrowUpRight className="h-3.5 w-3.5" />
+                    <span className="text-text-gray dark:text-text-cream/60">Try it →</span>
+                    {(
+                      <a href={`/?f=${pg.id}`} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()} className="inline-flex items-center gap-1 font-semibold text-brown-400 hover:underline">
+                        Full page <LuArrowUpRight className="h-3.5 w-3.5" />
                       </a>
                     )}
                   </div>
@@ -709,10 +522,6 @@ export default function Projects(){
   const closeList = React.useCallback(() => setFunnelList(false), [])
   const pickFromList = React.useCallback(pg => { setFunnelList(false); setFunnel(pg) }, [])
   const closeFunnel = React.useCallback(() => setFunnel(null), [])
-  const viewFunnel = React.useCallback(pg => {
-    setFunnel(null)
-    setPreview({ gallery: { title: pg.niche, images: pg.images }, index: 0 })
-  }, [])
 
   const open = React.useCallback((gallery, index) => setPreview({ gallery, index }), [])
   const close = React.useCallback(() => setPreview(null), [])
@@ -777,7 +586,7 @@ export default function Projects(){
             className="md:col-span-3"
             icons={['GoHighLevel', 'Meta Ads']}
             title="Client funnels"
-            text="Live funnels across niches: quiz opt-ins, booking pages and long-form sales pages, each wired to the CRM and the ad pixel. Hover a page to scroll it, click for details."
+            text="Client funnels rebuilt from scratch with no client branding and sample photos: quiz opt-ins, booking pages and long-form sales pages. Hover to scroll one, click to try it in a live preview."
             onActivate={() => setFunnelList(true)}
             countLabel={`See all ${funnels.length} funnels`}
             index={4}
@@ -785,26 +594,6 @@ export default function Projects(){
             <FunnelCarousel pages={funnels} onPick={setFunnel} />
           </BentoCard>
 
-          <motion.article
-            id="templates"
-            {...reveal}
-            transition={{ duration: 0.5, ease, delay: 0.25 }}
-            className="relative min-w-0 scroll-mt-28 rounded-3xl surface ring-1 ring-text-brown/10 dark:ring-text-cream/10 p-4 sm:p-6 md:col-span-3"
-          >
-            <div className="flex flex-wrap items-end justify-between gap-3 px-2 sm:px-0">
-              <div>
-                <IconTiles names={['React', 'Tailwind']} />
-                <h3 className="mt-4 text-xl font-heading font-semibold text-text-brown dark:text-text-cream">Funnel templates</h3>
-                <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-text-gray dark:text-text-cream/70">
-                  The same funnel patterns, rebuilt from scratch with made-up brands. Pick a page and a niche, switch to mobile, and click through it: the quiz, forms and calendar all work.
-                </p>
-              </div>
-              <p className="text-xs text-text-gray dark:text-text-cream/55">{templateCount} templates · {nicheCount} niches · demo only, nothing is sent</p>
-            </div>
-            <div className="mt-5">
-              <FunnelTemplates />
-            </div>
-          </motion.article>
         </div>
 
         <div id="design" className="mt-14 scroll-mt-28 space-y-10">
@@ -827,7 +616,7 @@ export default function Projects(){
       </div>
 
       {funnelList && <FunnelList pages={funnels} onClose={closeList} onPick={pickFromList} />}
-      {funnel && <FunnelModal page={funnel} onClose={closeFunnel} onViewFull={viewFunnel} />}
+      {funnel && <React.Suspense fallback={null}><FunnelPlayer funnel={funnel} onClose={closeFunnel} /></React.Suspense>}
       {preview && <Lightbox state={preview} onClose={close} onStep={step} />}
     </section>
   )

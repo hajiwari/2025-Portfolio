@@ -2,7 +2,7 @@ import React from 'react'
 import { motion } from 'framer-motion'
 import {
   LuHouse, LuLayers, LuBriefcase, LuFolderOpen, LuWorkflow, LuLayoutDashboard,
-  LuPanelsTopLeft, LuLayoutTemplate, LuPalette, LuMail, LuLinkedin, LuGithub, LuSun, LuMoon,
+  LuPanelsTopLeft, LuPalette, LuMail, LuLinkedin, LuGithub, LuSun, LuMoon,
 } from 'react-icons/lu'
 
 // Fixed left rail on large screens. Every link is a normal #hash anchor, so
@@ -19,7 +19,6 @@ export const groups = [
     { id: 'systems', label: 'Automations', icon: LuWorkflow, sub: true },
     { id: 'web', label: 'Ops dashboard', icon: LuLayoutDashboard, sub: true },
     { id: 'funnels', label: 'Client funnels', icon: LuPanelsTopLeft, sub: true },
-    { id: 'templates', label: 'Funnel templates', icon: LuLayoutTemplate, sub: true },
     { id: 'design', label: 'Ad design', icon: LuPalette, sub: true },
   ],
   [{ id: 'contact', label: 'Contact', icon: LuMail }],

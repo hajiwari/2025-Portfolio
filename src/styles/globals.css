@@ -328,3 +328,6 @@ nav a {
   .marquee-track { animation: none; }
 }
 
+
+/* Funnel rebuilds: fake video progress bar */
+@keyframes grow { from { width: 0 } to { width: 100% } }
