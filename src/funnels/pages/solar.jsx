@@ -103,7 +103,7 @@ function Book(){
     <div className="min-h-screen bg-white font-jakarta">
       <header className="flex justify-center py-2.5"><Logo /></header>
       <section className="px-4 py-6 text-center">
-        <p className="text-[11px] font-semibold text-slate-500"><span className="text-green-600">✓ Survey</span> —— <b style={{ color: NAVY }}>2 Book your call</b> —— 3 Done</p>
+        <p className="text-[11px] font-semibold text-slate-500"><span className="text-green-600">✓ Survey</span> - <b style={{ color: NAVY }}>2 Book your call</b> - 3 Done</p>
         <p className="mx-auto mt-3 flex w-fit items-center gap-1 rounded-full px-3 py-1 text-[11px] font-bold" style={{ background: LIME, color: NAVY }}><LuCheck className="h-3 w-3" /> Great news, you qualify!</p>
         <h1 className="mt-3 text-2xl font-extrabold sm:text-3xl" style={{ color: NAVY }}>Book Your Free Virtual Solar Assessment</h1>
         <p className="mx-auto mt-2 max-w-md text-xs text-slate-500">Pick a time that works for you. A solar advisor will review your home, your savings and available incentives. No cost, no pressure.</p>

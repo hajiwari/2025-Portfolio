@@ -7,7 +7,7 @@ const experiences = [
   {
     title: 'Implementation Specialist',
     company: 'Social Media Agency · Remote, US',
-    year: 'Apr 2025 — Present',
+    year: 'Nov 2026 - Present',
     icon: null,
     description: 'Launch and run the marketing back end for 50+ clients: funnels, lead routing, CRM migration and weekly ROAS reporting.',
     tools: ['GoHighLevel', 'Close CRM', 'Meta Ads', 'Google Sheets', 'Slack', 'Stripe'],
@@ -17,12 +17,12 @@ const experiences = [
     companies: [
       {
         company: 'Reed Elsevier Philippines · Quezon City',
-        year: 'Jul 2024 — Sep 2025',
+        year: 'Jul 2024 - Sep 2025',
         icon: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAF2Zflk8QSG1GXcNI1hMhXOfkdyfdI2O81Q&s',
       },
       {
         company: 'Concentrix · Makati',
-        year: 'Feb 2024 — Jul 2024',
+        year: 'Feb 2024 - Jul 2024',
         icon: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJeJhkP_dt5zB6XcJfi0h9rM4BRwvMHJd6Pg&s',
       },
     ],
@@ -32,7 +32,7 @@ const experiences = [
   {
     title: 'Web Developer Intern',
     company: "Employees' Compensation Commission · Makati",
-    year: 'Mar 2024 — Jul 2024',
+    year: 'Mar 2024 - Jul 2024',
     icon: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRyF0erjo7-Q2ME1qcMcBaM3m74WCS1sGuEDQ&s',
     description: 'Built and maintained the agency site, shipping features to spec with a senior developer.',
     tools: ['WordPress', 'PHP', 'MySQL', 'Apache'],
@@ -40,7 +40,7 @@ const experiences = [
   {
     title: 'Graphic Designer',
     company: 'Haji Graphics · Pangasinan',
-    year: 'Jan 2019 — Oct 2022',
+    year: 'Jan 2019 - Oct 2022',
     icon: null,
     description: 'Designed logos and marketing collateral for local businesses, from brief to print.',
     tools: [],
@@ -48,7 +48,7 @@ const experiences = [
   {
     title: 'Event Designer',
     company: 'Hotel & Restaurant Company · Pangasinan',
-    year: 'Feb 2018 — Sep 2021',
+    year: 'Feb 2018 - Sep 2021',
     icon: null,
     description: 'Created event branding and signage, and ran visual setup on site with planners.',
     tools: [],

@@ -107,7 +107,7 @@ function Main({ go }){
             <h2 className="mt-2 text-2xl font-bold">Meet <I>Your Dentist</I>, DDS</h2>
             <p className="mt-3 text-[11px] text-white/75">The founder and lead dentist, focused on natural-looking smile transformations and one-on-one care.</p>
             <ul className="mt-4 space-y-2 text-[11px] text-white/80">
-              {[['Smile design specialists', 'trained with the pioneers of modern no-prep veneers'], ['Specialists under one roof', 'from gum health to alignment to complex cases'], ['Design before treatment', 'preview and approve your smile first'], ['400+ five-star reviews', 'from real patients']].map(([b, t]) => <li key={b}><b style={{ color: GOLD }}>{b}</b> – {t}</li>)}
+              {[['Smile design specialists', 'trained with the pioneers of modern no-prep veneers'], ['Specialists under one roof', 'from gum health to alignment to complex cases'], ['Design before treatment', 'preview and approve your smile first'], ['400+ five-star reviews', 'from real patients']].map(([b, t]) => <li key={b}><b style={{ color: GOLD }}>{b}</b> - {t}</li>)}
             </ul>
           </div>
         </div>
@@ -175,7 +175,7 @@ function Scheduler(){
             <label>Practitioner<select className="mt-1 w-full rounded border border-slate-200 p-2 text-slate-500"><option>Select your provider</option><option>Lead dentist</option></select></label>
           </div>
           <div className="mt-4 flex items-center justify-between text-xs">
-            <span className="flex items-center gap-2"><button type="button" disabled={!week} onClick={() => setWeek(w => w - 1)} className="disabled:opacity-30"><LuChevronLeft className="h-4 w-4" /></button>{fmt(days[0])} – {fmt(days[4])}<button type="button" onClick={() => setWeek(w => w + 1)}><LuChevronRight className="h-4 w-4" /></button></span>
+            <span className="flex items-center gap-2"><button type="button" disabled={!week} onClick={() => setWeek(w => w - 1)} className="disabled:opacity-30"><LuChevronLeft className="h-4 w-4" /></button>{fmt(days[0])} - {fmt(days[4])}<button type="button" onClick={() => setWeek(w => w + 1)}><LuChevronRight className="h-4 w-4" /></button></span>
             <span className="rounded border border-slate-200 px-2 py-1">Day View | Month View</span>
           </div>
           <div className="mt-3 grid grid-cols-5 gap-2 text-center text-[10px]">

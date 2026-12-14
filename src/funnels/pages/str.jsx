@@ -31,10 +31,10 @@ function Main(){
       <section className="px-4 py-8">
         <div className="mx-auto max-w-2xl rounded-md p-5 text-center text-white" style={{ background: SLATE }}>
           <p className="text-sm">WHY NOW BEATS JANUARY</p>
-          <h2 className="mt-1 text-xl font-bold">THE CALENDAR IS THE DEADLINE — NOT US</h2>
+          <h2 className="mt-1 text-xl font-bold">THE CALENDAR IS THE DEADLINE - NOT US</h2>
           <p className="mx-auto mt-3 max-w-lg text-xs">Accelerated depreciation lands in the tax year your property is placed in service. Miss December 31 and the same property, same price, same everything delivers its biggest tax benefit a full year later. Work the math backward:</p>
           <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {[['JOIN NOW', 'Onboarding within days'], ['~30–45 DAYS', 'To under contract & closed'], ['WEEKS', 'Furnish, list, go live'], ['DEC 31', 'Placed-in-service cutoff']].map(([b, t]) => (
+            {[['JOIN NOW', 'Onboarding within days'], ['~30-45 DAYS', 'To under contract & closed'], ['WEEKS', 'Furnish, list, go live'], ['DEC 31', 'Placed-in-service cutoff']].map(([b, t]) => (
               <div key={b} className="rounded-md bg-white/20 p-3"><p className="font-bold">{b}</p><p className="mt-1 text-[10px]">{t}</p></div>
             ))}
           </div>

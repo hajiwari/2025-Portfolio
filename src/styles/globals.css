@@ -331,3 +331,15 @@ nav a {
 
 /* Funnel rebuilds: fake video progress bar */
 @keyframes grow { from { width: 0 } to { width: 100% } }
+
+/* Lightbox filmstrip: screens slide right in a row while each one pans down
+   its own length. Hovering the strip pauses both. */
+.strip-card img { animation: pan-down var(--pan-time, 14s) ease-in-out infinite alternate; will-change: transform; }
+@keyframes pan-down {
+  0%, 10% { transform: translate3d(0, 0, 0); }
+  90%, 100% { transform: translate3d(0, var(--pan, 0px), 0); }
+}
+.marquee:hover .strip-card img { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .strip-card img { animation: none; }
+}

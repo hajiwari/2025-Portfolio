@@ -68,18 +68,18 @@ function Main(){
           questions={[['How much liquid capital could you invest?', ['Under $50k', '$50k to $100k', '$100k to $250k', 'Over $250k']], ['When would you like to be in business?', ['Within 3 months', '3 to 6 months', '6 to 12 months', 'Just exploring']]]} />
       </section>
       <section className="mx-auto max-w-3xl px-4 py-10 text-center">
-        <p className="text-[9px] font-semibold tracking-widest" style={{ color: ORANGE }}>— A DOCUMENTED TRACK RECORD —</p>
+        <p className="text-[9px] font-semibold tracking-widest" style={{ color: ORANGE }}>- A DOCUMENTED TRACK RECORD -</p>
         <h2 className="mt-2 text-2xl font-extrabold" style={{ color: NAVY }}>TRUSTED BY PROFESSIONALS.<br /><span style={{ color: ORANGE }}>RECOGNIZED BY THE INDUSTRY.</span></h2>
         <div className="mt-6 grid text-left text-white sm:grid-cols-3" style={{ background: `linear-gradient(135deg, ${NAVY}, #2c3c9a)` }}>
           {[['#1', 'Performing franchise consultant at a national consulting company, six consecutive years'], ['100s', 'Of executives, physicians, attorneys, engineers and entrepreneurs guided through ownership decisions'], ['20+', 'Years helping professionals make careful, well-informed business ownership decisions']].map(([b, t]) => (
             <div key={b} className="border-white/10 p-4 sm:border-r"><p className="text-2xl font-extrabold" style={{ color: ORANGE }}>{b}</p><p className="mt-1 text-[10px] opacity-80">{t}</p></div>
           ))}
         </div>
-        <p className="mt-10 text-[9px] font-semibold tracking-widest" style={{ color: ORANGE }}>— CLIENT DECISIONS —</p>
+        <p className="mt-10 text-[9px] font-semibold tracking-widest" style={{ color: ORANGE }}>- CLIENT DECISIONS -</p>
         <h2 className="mt-2 text-lg font-extrabold" style={{ color: NAVY }}>WHAT DISCIPLINED EVALUATION LOOKS LIKE</h2>
         <p className="mb-5 mt-1 text-xs text-slate-500">Sometimes the right answer is to proceed, sometimes to reconsider, and sometimes to walk away.</p>
         <Cases />
-        <p className="mt-12 text-[9px] font-semibold tracking-widest" style={{ color: ORANGE }}>— RECOGNITION &amp; MEMBERSHIP —</p>
+        <p className="mt-12 text-[9px] font-semibold tracking-widest" style={{ color: ORANGE }}>- RECOGNITION &amp; MEMBERSHIP -</p>
         <h2 className="mt-2 text-lg font-extrabold" style={{ color: NAVY }}>A DOCUMENTED RECORD OF LEADERSHIP AND CONTRIBUTION</h2>
         <div className="mt-5 grid grid-cols-2 gap-3 text-left sm:grid-cols-4">
           {AWARDS.map(([k, t], i) => (

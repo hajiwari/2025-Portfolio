@@ -6,6 +6,7 @@ import { toolsByName } from '../data/tools'
 import { FUNNELS } from '../funnels'
 
 const FunnelPlayer = React.lazy(() => import('../funnels/FunnelPlayer'))
+const OpsPlayer = React.lazy(() => import('../ops/OpsPlayer'))
 
 // ---------------------------------------------------------------------------
 // Data
@@ -19,17 +20,14 @@ const A = '/projects/ads/'
 
 const ghl = {
   title: 'GoHighLevel workflows',
+  strip: true,
   images: [
     S + 'ghl-new-lead-1.webp', S + 'ghl-new-lead-2.webp', S + 'ghl-new-lead-3.webp',
     S + 'ghl-sheets-close-1.webp', S + 'ghl-sheets-close-2.webp', S + 'ghl-dashboard-ping.webp',
     S + 'ghl-nurture.webp',
   ],
 }
-const zaps = { title: 'Zapier zaps', images: [S + 'zap-booked-call.webp', S + 'zap-ad-script.webp'] }
-const dashboard = {
-  title: 'Ops dashboard',
-  images: [S + 'dash-workflows.webp', S + 'dash-pipeline.webp', S + 'dash-client.webp'],
-}
+const zaps = { title: 'Zapier zaps', strip: true, images: [S + 'zap-booked-call.webp', S + 'zap-ad-script.webp'] }
 // Client funnels are rebuilt natively (src/funnels): no live client pages or
 // screenshots of them are shown. Thumbnails are shots of the rebuilds.
 const funnels = FUNNELS.map(f => ({ ...f, src: f.thumb }))
@@ -434,6 +432,41 @@ function AutoView({ src, alt, paused, onDone, onProgress }){
   )
 }
 
+// Filmstrip lightbox: every screen in one row sliding right, each card
+// panning down its own image (distance measured once it loads). Hover pauses.
+function StripCard({ src, alt }){
+  const box = React.useRef(null)
+  const [pan, setPan] = React.useState(0)
+  const measure = e => {
+    const h = box.current?.clientHeight || 0
+    setPan(Math.min(0, h - e.currentTarget.clientHeight))
+  }
+  return (
+    <li ref={box} className="strip-card relative h-[78vh] w-[min(82vw,36rem)] shrink-0 overflow-hidden rounded-xl bg-white shadow-2xl ring-1 ring-white/10">
+      <img src={src} alt={alt} onLoad={measure} draggable={false} className="block w-full" style={{ '--pan': `${pan}px`, '--pan-time': `${Math.max(8, -pan / 45)}s` }} />
+    </li>
+  )
+}
+
+function FilmStrip({ gallery, start = 0 }){
+  const n = gallery.images.length
+  const reps = Math.max(1, Math.ceil(4 / n))
+  const order = Array.from({ length: n }, (_, i) => gallery.images[(start + i) % n])
+  const half = Array.from({ length: reps }, () => order).flat()
+  const row = copy => (
+    <ul className="flex shrink-0 gap-5 pr-5" aria-hidden={copy > 0}>
+      {half.map((src, i) => <StripCard key={`${copy}-${i}`} src={src} alt={copy ? '' : `${gallery.title} ${(i % n) + 1}`} />)}
+    </ul>
+  )
+  return (
+    <div className="marquee w-screen overflow-hidden py-2" onClick={e => e.stopPropagation()}>
+      <div className="marquee-track marquee-reverse flex w-max" style={{ '--marquee-duration': `${half.length * 9}s` }}>
+        {row(0)}{row(1)}
+      </div>
+    </div>
+  )
+}
+
 function Lightbox({ state, onClose, onStep }){
   React.useEffect(() => {
     const onKey = (e) => {
@@ -459,6 +492,7 @@ function Lightbox({ state, onClose, onStep }){
   const [cycle, setCycle] = React.useState(0) // replays a single screen
   // Advance on its own; a lone screen simply plays again from the top.
   const done = React.useCallback(() => (many ? onStep(1) : setCycle(c => c + 1)), [many, onStep])
+  const strip = !!gallery.strip
   const navBtn = 'absolute top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/50 hover:bg-black/70 border border-white/20 backdrop-blur-sm flex items-center justify-center transition-colors'
 
   return createPortal(
@@ -466,9 +500,14 @@ function Lightbox({ state, onClose, onStep }){
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.25 }}
-      className="fixed inset-0 z-[999999] flex items-center justify-center bg-black/90"
+      className="fixed inset-0 z-[999999] flex items-center justify-center bg-black/95 backdrop-blur-md"
       onClick={onClose}
     >
+      {strip ? (
+        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease }}>
+          <FilmStrip gallery={gallery} start={index} />
+        </motion.div>
+      ) : (
       <motion.div
         key={index}
         initial={{ opacity: 0, scale: 0.98 }}
@@ -490,10 +529,16 @@ function Lightbox({ state, onClose, onStep }){
           <div className="h-full rounded-full bg-brown-400" style={{ width: `${progress * 100}%` }} />
         </div>
       </motion.div>
+      )}
       <button onClick={onClose} aria-label="Close preview" className="absolute top-5 right-5 w-10 h-10 flex items-center justify-center text-white/90 hover:text-white">
         <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
       </button>
-      {many && (
+      {strip && (
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-black/50 px-3 py-1 text-sm text-white">
+          {gallery.title} · {gallery.images.length} screens · hover to pause
+        </div>
+      )}
+      {many && !strip && (
         <>
           <button onClick={e => { e.stopPropagation(); onStep(-1) }} aria-label="Previous image" className={`${navBtn} left-4`}>
             <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" /></svg>
@@ -519,6 +564,8 @@ export default function Projects(){
   const [preview, setPreview] = React.useState(null) // { gallery, index }
   const [funnel, setFunnel] = React.useState(null)
   const [funnelList, setFunnelList] = React.useState(false)
+  const [ops, setOps] = React.useState(false)
+  const closeOps = React.useCallback(() => setOps(false), [])
   const closeList = React.useCallback(() => setFunnelList(false), [])
   const pickFromList = React.useCallback(pg => { setFunnelList(false); setFunnel(pg) }, [])
   const closeFunnel = React.useCallback(() => setFunnel(null), [])
@@ -569,12 +616,12 @@ export default function Projects(){
             className="md:col-span-2"
             icons={['React', 'Slack', 'Vercel']}
             title="Ops dashboard"
-            text="A client tracker I built: a delivery pipeline board, a page per client, and a lead-flow builder with live run logs."
-            gallery={dashboard}
-            onOpen={open}
+            text="The in-house tracker I built, rebuilt here with sample data: client pipeline board, a page per client, workflow builder with live test runs, and internal projects."
+            onActivate={() => setOps(true)}
+            countLabel="Try the live rebuild"
             index={2}
           >
-            <SpreadPreview images={[S + 'dash-client.webp', S + 'dash-pipeline.webp', S + 'dash-workflows.webp']} />
+            <SpreadPreview images={[S + 'ops-client.webp', S + 'ops-board.webp', S + 'ops-workflows.webp']} />
           </BentoCard>
 
           <BentoCard icons={['React', 'Vercel']} title="Side builds" text="Storefronts and an AI app, shipped on my own." index={3}>
@@ -616,6 +663,7 @@ export default function Projects(){
       </div>
 
       {funnelList && <FunnelList pages={funnels} onClose={closeList} onPick={pickFromList} />}
+      {ops && <React.Suspense fallback={null}><OpsPlayer onClose={closeOps} /></React.Suspense>}
       {funnel && <React.Suspense fallback={null}><FunnelPlayer funnel={funnel} onClose={closeFunnel} /></React.Suspense>}
       {preview && <Lightbox state={preview} onClose={close} onStep={step} />}
     </section>
