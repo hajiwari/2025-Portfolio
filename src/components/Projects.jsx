@@ -35,14 +35,16 @@ const funnels = FUNNELS.map(f => ({ ...f, src: f.thumb }))
 const galleries = [
   {
     title: 'Lead-magnet statics',
-    blurb: 'Meta static ads for Window Warrior Group’s fashion-finance lead magnets: audits, buy-plan calculators and a free ebook, each feeding the GHL lead flow.',
+    blurb: 'Meta static ads for a fashion-finance consultancy’s lead magnets: audits, buy-plan calculators and a free ebook, each feeding the GHL lead flow.',
     cardHeightRem: 13,
+    strip: 'fit',
     images: Array.from({ length: 12 }, (_, i) => `${A}wwg-${String(i + 1).padStart(2, '0')}.webp`),
   },
   {
     title: 'Home-service statics',
     blurb: 'Scroll-stopping statics for local service clients: pools, pest control, windows, restoration, junk removal and pet care.',
     cardHeightRem: 13,
+    strip: 'fit',
     images: [
       'pools-paper', 'pest-trial', 'restore-undo', 'junk-gameday', 'window-view', 'dog-stoneage',
       'pools-view', 'pest-sign', 'restore-fire', 'junk-city', 'dog-court',
@@ -52,6 +54,7 @@ const galleries = [
     title: 'Ad posters',
     blurb: 'Earlier poster designs for roofing, auto detailing, moving and window replacement offers.',
     cardHeightRem: 13,
+    strip: 'fit',
     images: Array.from({ length: 9 }, (_, i) => `${A}poster-${i + 1}.webp`),
   },
 ]
@@ -434,7 +437,14 @@ function AutoView({ src, alt, paused, onDone, onProgress }){
 
 // Filmstrip lightbox: every screen in one row sliding right, each card
 // panning down its own image (distance measured once it loads). Hover pauses.
-function StripCard({ src, alt }){
+function StripCard({ src, alt, fit }){
+  if (fit) {
+    return (
+      <li className="h-[78vh] shrink-0 overflow-hidden rounded-xl bg-white shadow-2xl ring-1 ring-white/10">
+        <img src={src} alt={alt} draggable={false} className="block h-full w-auto max-w-[90vw] object-contain" />
+      </li>
+    )
+  }
   const box = React.useRef(null)
   const [pan, setPan] = React.useState(0)
   const measure = e => {
@@ -455,7 +465,7 @@ function FilmStrip({ gallery, start = 0 }){
   const half = Array.from({ length: reps }, () => order).flat()
   const row = copy => (
     <ul className="flex shrink-0 gap-5 pr-5" aria-hidden={copy > 0}>
-      {half.map((src, i) => <StripCard key={`${copy}-${i}`} src={src} alt={copy ? '' : `${gallery.title} ${(i % n) + 1}`} />)}
+      {half.map((src, i) => <StripCard key={`${copy}-${i}`} fit={gallery.strip === 'fit'} src={src} alt={copy ? '' : `${gallery.title} ${(i % n) + 1}`} />)}
     </ul>
   )
   return (
@@ -535,7 +545,7 @@ function Lightbox({ state, onClose, onStep }){
       </button>
       {strip && (
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-black/50 px-3 py-1 text-sm text-white">
-          {gallery.title} · {gallery.images.length} screens · hover to pause
+          {gallery.title} · {gallery.images.length} {gallery.strip === 'fit' ? 'designs' : 'screens'} · hover to pause
         </div>
       )}
       {many && !strip && (

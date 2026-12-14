@@ -23,7 +23,11 @@ export function setTheme(next, event){
     const grow = [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`]
     root.animate(
       { clipPath: next ? grow : [...grow].reverse() },
-      { duration: 650, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'both', pseudoElement: next ? '::view-transition-new(root)' : '::view-transition-old(root)' }
+      // Growing eases in and out; shrinking starts fast so the dark page
+      // visibly pulls back into the button right away.
+      next
+        ? { duration: 650, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'both', pseudoElement: '::view-transition-new(root)' }
+        : { duration: 550, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both', pseudoElement: '::view-transition-old(root)' }
     )
   }).catch(() => {})
   t.finished.finally(() => { delete root.dataset.themeAnim })

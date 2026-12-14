@@ -351,3 +351,8 @@ html[data-theme-anim='in']::view-transition-new(root) { z-index: 2; }
 html[data-theme-anim='in']::view-transition-old(root) { z-index: 1; }
 html[data-theme-anim='out']::view-transition-old(root) { z-index: 2; }
 html[data-theme-anim='out']::view-transition-new(root) { z-index: 1; }
+/* No color transitions while the theme swaps, so the revealed page is
+   already in its final colors instead of fading underneath the circle. */
+html[data-theme-anim] *,
+html[data-theme-anim] *::before,
+html[data-theme-anim] *::after { transition: none !important; }
