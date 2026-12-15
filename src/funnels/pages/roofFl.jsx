@@ -9,10 +9,9 @@ const QUESTIONS = [
   ['Do you own the home?', ['Yes', 'No']],
 ]
 
-// Shared roofing quiz opt-in: a photo background, one question at a time,
-// then contact details. Colours come in as a theme so both roofing funnels
-// use it.
-export function RoofOptin({ theme, onDone }){
+// Roofing quiz opt-in: a photo background, one question at a time,
+// then contact details. Colours come in as a theme.
+function RoofOptin({ theme, onDone }){
   const [step, setStep] = React.useState(0)
   const [ans, setAns] = React.useState({})
   const total = QUESTIONS.length

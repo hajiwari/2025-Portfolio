@@ -62,14 +62,6 @@ export const FUNNELS = [
     load: () => import('./pages/hvac.jsx'),
   },
   {
-    id: 'roof-wa', niche: 'Roofing', kind: 'Quiz opt-in', thumb: T + 'roof-wa.webp',
-    tagline: 'Same quiz engine, different brand theme',
-    text: 'The roofing quiz reskinned through a theme object: colours, photo and copy change while the steps stay the same.',
-    stats: [['4', 'Questions'], ['Theme', 'Driven'], ['2', 'Pages']],
-    pages: [{ id: 'main', label: 'Opt-in', path: 'opt-in' }, { id: 'ty', label: 'Thank you', path: 'thank-you' }],
-    load: () => import('./pages/roofWa.jsx'),
-  },
-  {
     id: 'debt', niche: 'Debt consulting', kind: 'Book-a-call page', thumb: T + 'debt.webp',
     tagline: 'Straight-to-calendar page with results cards',
     text: 'Booking calendar up top, then success stories with before-and-after payment numbers and a scroll-back CTA.',
