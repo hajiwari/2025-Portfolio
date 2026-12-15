@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { LuMonitor, LuSmartphone, LuRotateCcw, LuLock, LuX, LuExternalLink, LuLoaderCircle, LuChevronRight } from 'react-icons/lu'
 import FunnelFrame from './FunnelFrame'
 import { FUNNELS, fakeDomain } from './index'
+import useIsDesktop from '../hooks/useIsDesktop'
 
 // Loads a funnel's page module once and caches it.
 const cache = {}
@@ -42,7 +43,18 @@ export default function FunnelPlayer({ funnel: start, onClose }){
 
   const go = id => { if (mod?.[id]) setPage(id) }
   const key = `${funnel.id}-${page}-${run}-${mobile}`
-  const height = window.innerWidth >= 1024 ? 'calc(100vh - 9.5rem)' : 'calc(100vh - 12.5rem)'
+  // Below lg the window fills the screen and the preview takes whatever the
+  // bars leave, however many lines they wrap to.
+  const desktop = useIsDesktop()
+  const stage = React.useRef(null)
+  const [stageH, setStageH] = React.useState(0)
+  React.useLayoutEffect(() => {
+    const ro = new ResizeObserver(([e]) => setStageH(e.contentRect.height))
+    ro.observe(stage.current)
+    return () => ro.disconnect()
+  }, [])
+  const height = desktop ? 'calc(100vh - 9.5rem)' : `${stageH}px`
+  const phoneHeight = desktop ? `calc(${height} - 2.5rem)` : `${Math.max(0, stageH - 12)}px` // 12 = phone border
   const label = f => `${f.niche}${FUNNELS.filter(x => x.niche === f.niche).length > 1 ? ` ${FUNNELS.filter(x => x.niche === f.niche).indexOf(f) + 1}` : ''}`
   const step = on => `flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${on ? 'bg-brown-400 text-darker-bg shadow' : 'bg-text-brown/5 text-text-brown hover:bg-brown-400/20 dark:bg-text-cream/10 dark:text-text-cream/85'}`
   const num = on => `flex h-5 w-5 items-center justify-center rounded-full text-[11px] ${on ? 'bg-darker-bg/20' : 'bg-text-brown/10 dark:bg-text-cream/15'}`
@@ -54,7 +66,7 @@ export default function FunnelPlayer({ funnel: start, onClose }){
       <motion.div role="dialog" aria-modal="true" aria-label={`${funnel.niche} funnel rebuild`}
         initial={{ opacity: 0, y: 20, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.3 }}
         onClick={e => e.stopPropagation()}
-        className="flex w-full max-w-[96rem] overflow-hidden rounded-2xl surface shadow-2xl ring-1 ring-text-brown/15 dark:ring-text-cream/15">
+        className="flex h-full w-full max-w-[96rem] overflow-hidden lg:h-auto rounded-2xl surface shadow-2xl ring-1 ring-text-brown/15 dark:ring-text-cream/15">
 
         <aside className="hidden w-60 shrink-0 flex-col border-r border-text-brown/10 dark:border-text-cream/10 lg:flex">
           <p className="px-4 pb-2 pt-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-text-gray dark:text-text-cream/50">Funnels · {FUNNELS.length}</p>
@@ -85,7 +97,7 @@ export default function FunnelPlayer({ funnel: start, onClose }){
           </nav>
         </aside>
 
-        <div className="min-w-0 flex-1">
+        <div className="flex min-w-0 flex-1 flex-col">
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-text-brown/10 px-4 py-2.5 dark:border-text-cream/10">
           <div className="mr-auto min-w-0">
@@ -119,12 +131,12 @@ export default function FunnelPlayer({ funnel: start, onClose }){
           <button type="button" onClick={onClose} aria-label="Close" className="text-text-brown/60 hover:text-text-brown dark:text-text-cream/50 dark:hover:text-text-cream"><LuX className="h-4 w-4" /></button>
         </div>
 
-        <div className={mobile ? 'bg-[#d9d2c7] py-4 dark:bg-[#120f0d]' : 'bg-white'}>
+        <div ref={stage} className={`min-h-0 flex-1 overflow-hidden lg:flex-none ${mobile ? 'bg-[#d9d2c7] py-4 dark:bg-[#120f0d]' : 'bg-white'}`}>
           {!Page ? (
             <div className="flex items-center justify-center text-text-gray" style={{ height }}><LuLoaderCircle className="h-6 w-6 animate-spin" /></div>
           ) : mobile ? (
             <div className="mx-auto w-[calc(100%-1.5rem)] max-w-[402px] overflow-hidden rounded-[2rem] border-[6px] border-slate-900 shadow-2xl">
-              <FunnelFrame key={`m-${funnel.id}`} width={390} height={`calc(${height} - 2.5rem)`} resetKey={key}><Page key={key} go={go} /></FunnelFrame>
+              <FunnelFrame key={`m-${funnel.id}`} width={390} height={phoneHeight} resetKey={key}><Page key={key} go={go} /></FunnelFrame>
             </div>
           ) : (
             <FunnelFrame key={`d-${funnel.id}`} width={1280} height={height} resetKey={key}><Page key={key} go={go} /></FunnelFrame>
